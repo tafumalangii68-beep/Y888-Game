@@ -30,7 +30,7 @@ export const siteConfig = {
     updated: env(process.env.NEXT_PUBLIC_APK_UPDATED),
   },
   contact: {
-    email: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
+    email: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) ?? "worldwebsites906@gmail.com",
     hours: env(process.env.NEXT_PUBLIC_SUPPORT_HOURS),
     location: env(process.env.NEXT_PUBLIC_LOCATION) ?? "Pakistan",
   },
