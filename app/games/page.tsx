@@ -1,0 +1,74 @@
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/ButtonLink";
+import { CtaBanner } from "@/components/CtaBanner";
+import { GameCard } from "@/components/GameCard";
+import { GameFilter } from "@/components/GameFilter";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHeader } from "@/components/PageHeader";
+import { gameCategories, games } from "@/lib/games";
+import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Y888 Games – Aviator, Slots, Cards, Fishing & Mini Games",
+  description:
+    "Browse the Y888 Game collection: Aviator, Slots, Cards, Fishing, Arcade and Mini Games. Filter by category and learn how each game works before you play.",
+  path: "/games",
+});
+
+export default function GamesPage() {
+  return (
+    <>
+      <PageHeader title="Y888 Games" subtitle="Explore our amazing collection of games" crumbs={[{ label: "Games", href: "/games" }]} />
+
+      <section className="mx-auto mt-10 max-w-3xl px-4 text-center sm:px-6">
+        <h2 className="sr-only">Introduction to Y888 games</h2>
+        <p className="leading-relaxed text-muted">
+          The Y888 Game app groups its titles into simple categories so you can jump straight to the style you enjoy. From fast Aviator rounds
+          to classic slot reels, card tables and colourful fishing games, here is an overview of what you will find. The exact catalogue inside
+          the app can change over time.
+        </p>
+      </section>
+
+      <section aria-label="Game catalogue" className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
+        <GameFilter categories={gameCategories}>
+          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3">
+            {games.map((g) => (
+              <GameCard key={g.slug} game={g} showDescription sizes="(min-width:1024px) 360px, (min-width:420px) 46vw, 92vw" />
+            ))}
+          </div>
+        </GameFilter>
+      </section>
+
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+        <CtaBanner
+          title="Endless Fun with Y888"
+          text="Get the Android app and explore every category. Remember to play within your limits."
+          image="/images/treasure-chest.webp"
+          imageAlt="Treasure chest full of gold coins"
+          imageW={520}
+          imageH={400}
+          action={
+            <ButtonLink href="/download">
+              Download APK <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          }
+        />
+      </section>
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Y888 Game categories",
+          itemListElement: games.map((g, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: g.title,
+            url: absoluteUrl(`/games#${g.slug}`),
+          })),
+        }}
+      />
+    </>
+  );
+}

@@ -1,0 +1,38 @@
+import { ArrowRight, MessageCircleQuestion } from "lucide-react";
+import { ButtonLink } from "@/components/ButtonLink";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { PageHeader } from "@/components/PageHeader";
+import { faqs } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Y888 Game FAQs – APK, Installation & Safety Questions",
+  description:
+    "Answers to common Y888 Game questions: what Y888 is, how to download and install the Y888 APK, Android and iOS availability, safety, age limits and support.",
+  path: "/faqs",
+});
+
+export default function FaqsPage() {
+  return (
+    <>
+      <PageHeader title="Frequently Asked Questions" subtitle="Find answers to common questions" crumbs={[{ label: "FAQs", href: "/faqs" }]} />
+      <section aria-label="Questions and answers" className="mx-auto mt-10 max-w-3xl px-4 sm:px-6">
+        <FaqAccordion items={faqs} />
+      </section>
+      <section className="mx-auto mt-10 max-w-3xl px-4 sm:px-6">
+        <div className="card flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
+          <span className="icon-tile size-14 shrink-0 rounded-full">
+            <MessageCircleQuestion className="size-7" aria-hidden />
+          </span>
+          <div className="flex-1">
+            <h2 className="text-lg font-bold">Still have questions?</h2>
+            <p className="text-muted">Contact our support team.</p>
+          </div>
+          <ButtonLink href="/contact">
+            Contact Us <ArrowRight className="size-4" aria-hidden />
+          </ButtonLink>
+        </div>
+      </section>
+    </>
+  );
+}
