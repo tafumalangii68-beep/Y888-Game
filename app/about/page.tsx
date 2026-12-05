@@ -6,6 +6,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { FeatureCard } from "@/components/FeatureCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About Y888 Game – Android Gaming Platform",
@@ -124,7 +125,7 @@ export default function AboutPage() {
           imageW={640}
           imageH={552}
           action={
-            <ButtonLink href="/download">
+            <ButtonLink href={siteConfig.apk.downloadUrl}>
               Download APK <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           }

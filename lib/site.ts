@@ -7,6 +7,9 @@
  * of showing invented values. See `.env.example`.
  */
 
+/** Official Y888 app link — used by every Download, Register and Login button. */
+const APP_LINK = "https://66y888.com/?dl=fcgw46";
+
 const env = (value: string | undefined) => {
   const v = value?.trim();
   return v ? v : null;
@@ -19,11 +22,11 @@ export const siteConfig = {
   description:
     "Y888 Game for Android: discover Slots, Cards, Fishing and Mini Games, read the APK download and installation guide, and play responsibly.",
   locale: "en_PK",
-  loginUrl: env(process.env.NEXT_PUBLIC_LOGIN_URL),
-  registerUrl: env(process.env.NEXT_PUBLIC_REGISTER_URL),
+  loginUrl: env(process.env.NEXT_PUBLIC_LOGIN_URL) ?? APP_LINK,
+  registerUrl: env(process.env.NEXT_PUBLIC_REGISTER_URL) ?? APP_LINK,
   welcomeBonus: env(process.env.NEXT_PUBLIC_WELCOME_BONUS),
   apk: {
-    downloadUrl: env(process.env.NEXT_PUBLIC_APK_URL),
+    downloadUrl: env(process.env.NEXT_PUBLIC_APK_URL) ?? APP_LINK,
     version: env(process.env.NEXT_PUBLIC_APK_VERSION),
     size: env(process.env.NEXT_PUBLIC_APK_SIZE),
     minAndroid: env(process.env.NEXT_PUBLIC_APK_MIN_ANDROID),

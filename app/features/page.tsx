@@ -5,6 +5,7 @@ import { FeatureCard } from "@/components/FeatureCard";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Y888 Game Features – Fast, Simple & Mobile Optimized",
@@ -91,7 +92,7 @@ export default function FeaturesPage() {
             Play Smart, Play <span className="text-pink text-glow">Y888</span>
           </h2>
           <p className="relative mx-auto mt-3 max-w-lg text-muted">Download the app safely and set your own limits before you start.</p>
-          <ButtonLink href="/download" className="relative mt-6">
+          <ButtonLink href={siteConfig.apk.downloadUrl} className="relative mt-6">
             Get the APK <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>

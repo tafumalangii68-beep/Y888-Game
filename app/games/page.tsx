@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { gameCategories, games } from "@/lib/games";
 import { pageMetadata } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Y888 Games – Aviator, Slots, Cards, Fishing & Mini Games",
@@ -49,7 +49,7 @@ export default function GamesPage() {
           imageW={800}
           imageH={616}
           action={
-            <ButtonLink href="/download">
+            <ButtonLink href={siteConfig.apk.downloadUrl}>
               Download APK <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           }

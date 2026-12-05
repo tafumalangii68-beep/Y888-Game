@@ -6,10 +6,10 @@ export function AccountButtons({ className = "", size = "sm" }: { className?: st
   const sizing = size === "sm" ? "!min-h-[34px] !px-4 !text-[13px] !rounded-lg" : "w-full";
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      <ButtonLink href={siteConfig.loginUrl ?? "/download"} variant="outline" className={sizing}>
+      <ButtonLink href={siteConfig.loginUrl} variant="outline" className={sizing}>
         Login
       </ButtonLink>
-      <ButtonLink href={siteConfig.registerUrl ?? "/download"} className={sizing}>
+      <ButtonLink href={siteConfig.registerUrl} className={sizing}>
         Register
       </ButtonLink>
     </div>

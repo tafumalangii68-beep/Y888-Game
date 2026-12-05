@@ -19,7 +19,7 @@ export function DownloadButton({ className = "", label = "Download APK" }: { cla
     );
   }
   return (
-    <a href={url} className={`btn btn-primary ${className}`} rel="nofollow noopener" download>
+    <a href={url} className={`btn btn-primary ${className}`} target="_blank" rel="nofollow noopener noreferrer">
       <Download className="size-4" aria-hidden />
       {label}
     </a>

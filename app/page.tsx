@@ -75,7 +75,7 @@ export default function HomePage() {
               Enjoy a wide range of exciting games including Slots, Cards, Fishing and Mini Games with smooth performance on your Android device.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <ButtonLink href="/download" className="px-6">
+              <ButtonLink href={siteConfig.apk.downloadUrl} className="px-6">
                 <Download className="size-4" aria-hidden />
                 Download APK
               </ButtonLink>
@@ -220,7 +220,7 @@ export default function HomePage() {
           imageW={640}
           imageH={552}
           action={
-            <ButtonLink href="/download">
+            <ButtonLink href={siteConfig.apk.downloadUrl}>
               Download APK <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           }
