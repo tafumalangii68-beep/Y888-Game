@@ -18,7 +18,36 @@ import {
   Lightbulb,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SectionHeading } from "@/components/SectionHeading";
+import { screenshots } from "@/lib/screenshots";
+
+/* ------------------------------------------------------------------ */
+/* Real app screenshots                                                */
+/* ------------------------------------------------------------------ */
+
+export function AppScreenshotsSection() {
+  return (
+    <section aria-labelledby="in-action-heading" className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <div className="text-center">
+        <h2 id="in-action-heading" className="text-[26px] leading-tight font-extrabold tracking-tight sm:text-[32px]">
+          See <span className="text-pink text-glow">Y888</span> Game in Action
+        </h2>
+        <p className="mx-auto mt-2 max-w-2xl text-muted">
+          These are real screenshots from the Y888 app, so you know exactly what you&apos;re getting before you download anything.
+        </p>
+      </div>
+      <div className="mt-8">
+        <ScreenshotGallery items={[screenshots.home, screenshots.lobby, screenshots.promotions]} />
+      </div>
+      <p className="mt-6 text-center">
+        <Link href="/download#screenshots" className="font-semibold text-pink hover:underline">
+          See all app screenshots →
+        </Link>
+      </p>
+    </section>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* What you can play                                                   */
@@ -231,9 +260,22 @@ export function SafetyLoginSection() {
           <span className="text-pink">Y888</span> Game Login and Registration
         </h2>
         <p className="mt-3 leading-relaxed text-muted">
-          Accounts are created inside the app, not on this website. Once Y888 is installed, tap Register, fill in your details and follow the
-          steps on screen. Already have an account? Just tap Login.
+          Accounts are created inside the app, not on this website. Once Y888 is installed, tap Register and sign up with a Pakistani (+92)
+          phone number or an email address, then choose a password. You&apos;ll need to tick the box confirming you&apos;re over 18. Already
+          have an account? Tap Login and use the same phone number or email.
         </p>
+        <div className="mt-5 grid max-w-sm grid-cols-2 gap-3">
+          {[screenshots.register, screenshots.login].map((s) => (
+            <figure key={s.src}>
+              <div className="rounded-2xl border border-line/40 bg-black p-1">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-xl">
+                  <Image src={s.src} alt={s.alt} fill sizes="180px" className="object-cover object-top" />
+                </div>
+              </div>
+              <figcaption className="mt-1.5 text-center text-xs text-muted">{s.title} screen</figcaption>
+            </figure>
+          ))}
+        </div>
         <p className="mt-3 leading-relaxed text-muted">
           If you get locked out or have a question about your balance, contact the app&apos;s official support. We&apos;re an information site,
           so we can&apos;t see or change anyone&apos;s account from here.

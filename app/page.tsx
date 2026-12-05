@@ -9,6 +9,7 @@ import { GameCard } from "@/components/GameCard";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
+  AppScreenshotsSection,
   FinalThoughtsSection,
   GameCategoriesSection,
   QuickInstallSection,
@@ -187,6 +188,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AppScreenshotsSection />
       <GameCategoriesSection />
       <QuickInstallSection />
       <WhyY888Section />

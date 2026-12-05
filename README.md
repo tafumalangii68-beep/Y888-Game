@@ -12,6 +12,7 @@ npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
 npm run photos     # optimize artwork in assets/photos/ into public/ (edge fade + WebP)
 npm run logo       # rebuild the transparent logo from assets/brand/
+npm run screenshots  # optimize real app screenshots from assets/screenshots/
 npm run images     # re-render the SVG game-card art (scripts/build-images.mjs)
 ```
 

@@ -19,6 +19,8 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { DownloadButton } from "@/components/DownloadButton";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { ScreenshotGallery } from "@/components/ScreenshotGallery";
+import { allScreenshots } from "@/lib/screenshots";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -109,6 +111,24 @@ export default function DownloadPage() {
         </p>
       </section>
 
+      <section id="screenshots" aria-labelledby="screenshots-heading" className="mx-auto mt-14 max-w-6xl scroll-mt-24 px-4 sm:px-6">
+        <div className="text-center">
+          <h2 id="screenshots-heading" className="text-2xl font-extrabold sm:text-[28px]">
+            <span className="text-pink text-glow">Y888</span> App Screenshots
+          </h2>
+          <p className="mx-auto mt-2 max-w-2xl text-muted">
+            Here&apos;s what the app actually looks like once it&apos;s installed. Swipe through on your phone to see each screen.
+          </p>
+        </div>
+        <div className="mt-8">
+          <ScreenshotGallery items={allScreenshots} gridClass="sm:grid-cols-3 lg:grid-cols-5" sizes="(min-width:1024px) 210px, (min-width:640px) 30vw, 62vw" />
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted/80">
+          Screenshots are taken from the Y888 app. Games, offers and amounts shown inside the app are set by the operator and change often, so
+          always check the current terms in the app before taking part.
+        </p>
+      </section>
+
       <div className="mx-auto mt-14 grid max-w-5xl gap-6 px-4 sm:px-6 md:grid-cols-2">
         <article className="card p-6 sm:p-8">
           <h2 className="text-2xl font-extrabold">
@@ -185,6 +205,7 @@ export default function DownloadPage() {
           operatingSystem: "Android",
           applicationCategory: "GameApplication",
           url: absoluteUrl("/download"),
+          screenshot: allScreenshots.map((s) => absoluteUrl(s.src)),
           ...(apk.version ? { softwareVersion: apk.version } : {}),
           ...(apk.size ? { fileSize: apk.size } : {}),
           ...(apk.downloadUrl ? { downloadUrl: apk.downloadUrl } : {}),
