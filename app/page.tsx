@@ -8,6 +8,14 @@ import { FeatureCard } from "@/components/FeatureCard";
 import { GameCard } from "@/components/GameCard";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading } from "@/components/SectionHeading";
+import {
+  FinalThoughtsSection,
+  GameCategoriesSection,
+  QuickInstallSection,
+  SafetyLoginSection,
+  TipsSection,
+  WhyY888Section,
+} from "@/components/home/HomeContent";
 import { faqs } from "@/lib/faqs";
 import { homeGames } from "@/lib/games";
 import { pageMetadata } from "@/lib/seo";
@@ -144,14 +152,20 @@ export default function HomePage() {
               What is <span className="text-pink text-glow">Y888</span> Game?
             </h2>
             <p className="mt-4 leading-relaxed text-muted">
-              Y888 Game is an Android gaming app that brings several popular categories together — Slots, Cards, Fishing, Aviator-style crash
-              games and quick Mini Games. The interface is designed for phones first, with large buttons, clear menus and smooth animations
-              that run well on most modern Android devices.
+              Y888 Game is an Android app that puts a handful of popular game types in one place. Instead of keeping five different apps on
+              your phone, you open Y888 and pick whatever you feel like: a quick Aviator round, a few spins on the slots, a card table or a
+              colourful fishing game.
             </p>
             <p className="mt-3 leading-relaxed text-muted">
-              This website explains what the app offers, how to get the Y888 Game APK safely, and how to install it step by step. Before you
-              start, read our <Link href="/responsible-gaming" className="text-pink underline underline-offset-2">responsible gaming</Link> guide —
-              Y888 is for adults aged 18+ only.
+              It&apos;s built for phones first. The buttons are big enough to tap with your thumb, the menus are short, and most games open in a
+              few seconds on a decent connection. Because it isn&apos;t on the Google Play Store, you install it as an APK file. That&apos;s why
+              we&apos;ve put together a proper Y888 Game download and installation guide on this site.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted">
+              One thing we want to be upfront about: this is an independent information site. We explain how the app works and how to install
+              it safely, but we don&apos;t run the games or handle anyone&apos;s account. Y888 is meant for adults aged 18 and over, so please read
+              our <Link href="/responsible-gaming" className="text-pink underline underline-offset-2">responsible gaming</Link> page before you
+              start.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="/about" variant="outline">
@@ -173,11 +187,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      <GameCategoriesSection />
+      <QuickInstallSection />
+      <WhyY888Section />
+      <SafetyLoginSection />
+      <TipsSection />
+
       {/* ---------------- FAQ preview ---------------- */}
-      <section aria-labelledby="faq-heading" className="mx-auto mt-16 max-w-3xl px-4 sm:px-6">
-        <SectionHeading title="Y888 Game FAQs" subtitle="Quick answers to the most common questions." />
+      <section aria-label="Y888 Game FAQs" className="mx-auto mt-16 max-w-3xl px-4 sm:px-6">
+        <SectionHeading title="Y888 Game FAQs" subtitle="Quick answers to the questions we hear most often." />
         <div className="mt-8">
-          <FaqAccordion items={faqs.slice(0, 4)} withSchema={false} />
+          <FaqAccordion items={faqs.slice(0, 6)} withSchema={false} />
         </div>
         <p className="mt-6 text-center">
           <Link href="/faqs" className="font-semibold text-pink hover:underline">
@@ -185,6 +205,8 @@ export default function HomePage() {
           </Link>
         </p>
       </section>
+
+      <FinalThoughtsSection />
 
       {/* ---------------- CTA ---------------- */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
