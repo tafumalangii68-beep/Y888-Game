@@ -8,7 +8,7 @@ type PageSeo = {
   image?: string;
 };
 
-export function pageMetadata({ title, description, path, image = "/images/og-image.jpg" }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, image = "/images/og-y888.jpg" }: PageSeo): Metadata {
   const url = absoluteUrl(path);
   return {
     title,

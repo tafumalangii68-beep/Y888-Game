@@ -1,14 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export function Logo({ className = "" }: { className?: string }) {
+const RATIO = 509 / 240; // intrinsic aspect ratio of the trimmed brand logo
+
+/** Y888 brand logo (crown + neon swoosh). `height` is the rendered height in px. */
+export function Logo({ className = "", height = 44 }: { className?: string; height?: number }) {
   return (
-    <Link href="/" aria-label="Y888 Game home" className={`inline-flex items-center ${className}`}>
-      <span
-        className="text-[28px] leading-none font-black italic tracking-tight text-white sm:text-[30px]"
-        style={{ textShadow: "0 0 1px #f000e8, 0 0 10px rgb(240 0 232 / .75), 2px 2px 0 #c000d9" }}
-      >
-        Y888
-      </span>
+    <Link href="/" aria-label="Y888 Game home" className={`inline-flex shrink-0 items-center ${className}`}>
+      <Image
+        src="/brand/y888-logo-240.webp"
+        alt="Y888"
+        width={Math.round(height * RATIO)}
+        height={height}
+        loading="eager"
+        style={{ height, width: "auto" }}
+      />
     </Link>
   );
 }

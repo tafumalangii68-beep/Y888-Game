@@ -1,4 +1,5 @@
-// Renders the original Y888 SVG artwork to optimized WebP / JPG files.
+// Renders the original Y888 game-card artwork (SVG) to optimized WebP files.
+// Other site images come from assets/photos via scripts/process-photos.mjs.
 // Run with: npm run images
 // All visual effects (glows, gradients, blur) are baked into the raster at
 // build time, so the browser pays no runtime cost for them.
@@ -67,19 +68,6 @@ const svg = (w, h, body, bg = "") =>
 /* ------------------------------------------------------------------ */
 /* Reusable art pieces                                                 */
 /* ------------------------------------------------------------------ */
-const crown = (x, y, s = 1) => `
-<g transform="translate(${x} ${y}) scale(${s})" filter="url(#shadow)">
-  <path d="M-90 40 L-110 -55 L-55 -10 L0 -80 L55 -10 L110 -55 L90 40 Z" fill="url(#gold)" stroke="#8a4b00" stroke-width="4" stroke-linejoin="round"/>
-  <rect x="-95" y="38" width="190" height="34" rx="8" fill="url(#goldSide)" stroke="#8a4b00" stroke-width="4"/>
-  <circle cx="-110" cy="-58" r="12" fill="url(#gold)" stroke="#8a4b00" stroke-width="3"/>
-  <circle cx="0" cy="-84" r="13" fill="url(#gold)" stroke="#8a4b00" stroke-width="3"/>
-  <circle cx="110" cy="-58" r="12" fill="url(#gold)" stroke="#8a4b00" stroke-width="3"/>
-  <ellipse cx="0" cy="55" rx="16" ry="11" fill="#f000e8"/><ellipse cx="-4" cy="51" rx="5" ry="3" fill="#fff" opacity=".8"/>
-  <ellipse cx="-55" cy="55" rx="11" ry="9" fill="#8b00ff"/><ellipse cx="55" cy="55" rx="11" ry="9" fill="#8b00ff"/>
-  <path d="M0 -10 l16 22 -16 22 -16 -22 Z" fill="#f000e8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M-60 0 Q-20 -30 30 -20" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
-</g>`;
-
 const chip = (x, y, r, c1 = "#f000e8", c2 = "#7a0085", rot = 0) => `
 <g transform="translate(${x} ${y}) rotate(${rot})" filter="url(#shadow)">
   <ellipse cx="0" cy="${r * 0.18}" rx="${r}" ry="${r * 0.92}" fill="${c2}"/>
@@ -98,121 +86,6 @@ const suit = (type, x, y, s, fill) => {
     club: "M0 -34 a14 14 0 1 1 0.1 0 Z M-18 -6 a14 14 0 1 1 0.1 0 Z M18 -6 a14 14 0 1 1 0.1 0 Z M-5 4 L5 4 L10 34 L-10 34 Z",
   };
   return `<path transform="translate(${x} ${y}) scale(${s})" d="${paths[type]}" fill="${fill}" filter="url(#neon)"/>`;
-};
-
-const phone = (x, y, w, h, rot = 0, label = "Y888") => {
-  const r = w * 0.13;
-  const tile = (tx, ty, c) =>
-    `<rect x="${tx}" y="${ty}" width="${w * 0.34}" height="${w * 0.26}" rx="${w * 0.05}" fill="${c}" stroke="#ff7bf8" stroke-opacity=".6" stroke-width="2"/>`;
-  return `
-<g transform="translate(${x} ${y}) rotate(${rot})" filter="url(#shadow)">
-  <rect x="${-w / 2 - 6}" y="${-h / 2 - 6}" width="${w + 12}" height="${h + 12}" rx="${r + 6}" fill="#f000e8" filter="url(#neon)" opacity=".85"/>
-  <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="#0d060f" stroke="#2d1533" stroke-width="4"/>
-  <rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="${w - 16}" height="${h - 16}" rx="${r - 6}" fill="url(#screen)"/>
-  <rect x="${-w * 0.14}" y="${-h / 2 + 14}" width="${w * 0.28}" height="${w * 0.06}" rx="${w * 0.03}" fill="#000"/>
-  <text x="0" y="${-h * 0.18}" font-family="${FONT}" font-size="${w * 0.3}" font-style="italic" fill="#fff" stroke="#f000e8" stroke-width="${w * 0.016}" text-anchor="middle" filter="url(#neon)">${label}</text>
-  ${tile(-w * 0.38, -h * 0.06, "#5a0a6b")}${tile(w * 0.04, -h * 0.06, "#3d0a75")}
-  ${tile(-w * 0.38, h * 0.13, "#3d0a75")}${tile(w * 0.04, h * 0.13, "#5a0a6b")}
-  <circle cx="${-w * 0.21}" cy="${-h * 0.06 + w * 0.13}" r="${w * 0.07}" fill="url(#gold)"/>
-  <path transform="translate(${w * 0.21} ${-h * 0.06 + w * 0.13}) scale(${w / 400})" d="M0 -34 L26 0 L0 34 L-26 0 Z" fill="#f000e8"/>
-  <text x="${-w * 0.21}" y="${h * 0.13 + w * 0.17}" font-family="${FONT}" font-size="${w * 0.12}" fill="#ffd75a" text-anchor="middle">777</text>
-  <path transform="translate(${w * 0.21} ${h * 0.13 + w * 0.13}) scale(${w / 400})" d="M0 30 C-40 0 -40 -30 -20 -34 C-8 -36 0 -26 0 -18 C0 -26 8 -36 20 -34 C40 -30 40 0 0 30 Z" fill="#ff4d8a"/>
-  <rect x="${-w * 0.32}" y="${h * 0.36}" width="${w * 0.64}" height="${w * 0.12}" rx="${w * 0.06}" fill="url(#pink)"/>
-  <text x="0" y="${h * 0.36 + w * 0.085}" font-family="Arial, sans-serif" font-weight="700" font-size="${w * 0.065}" fill="#fff" text-anchor="middle">PLAY NOW</text>
-  <path d="M${-w / 2 + 14} ${-h / 2 + 30} L${-w / 2 + 40} ${-h / 2 + 14}" stroke="#fff" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
-</g>`;
-};
-
-/* ------------------------------------------------------------------ */
-/* Hero: original female gaming mascot with phone, crown and chips     */
-/* ------------------------------------------------------------------ */
-const mascot = () => `
-<!-- back hair -->
-<path d="M372 330 C350 210 440 170 500 178 C590 186 630 260 610 360 C606 420 622 470 640 520 C600 530 560 500 548 470 L400 470 C380 500 340 520 300 515 C330 470 380 420 372 330 Z" fill="url(#hair)"/>
-<path d="M600 300 C625 380 615 450 640 520" stroke="#f000e8" stroke-opacity=".55" stroke-width="5" fill="none"/>
-<!-- neck -->
-<path d="M455 420 L455 478 Q480 492 505 478 L505 420 Z" fill="#e9a988"/>
-<!-- jacket body -->
-<path d="M300 560 Q320 492 400 470 L460 462 Q480 480 500 462 L560 470 Q640 492 660 560 L700 800 L262 800 Z" fill="url(#jacket)" stroke="#f000e8" stroke-width="3"/>
-<!-- top/shirt -->
-<path d="M440 466 L480 560 L520 466 Q480 484 440 466 Z" fill="#f000e8"/>
-<path d="M452 470 L480 540 L508 470" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-<!-- lapels with pink trim -->
-<path d="M400 470 L450 470 L480 600 L420 560 Z" fill="#1a0d1e" stroke="#ff4df6" stroke-width="4"/>
-<path d="M560 470 L510 470 L480 600 L540 560 Z" fill="#1a0d1e" stroke="#ff4df6" stroke-width="4"/>
-<path d="M480 600 L480 800" stroke="#ff4df6" stroke-width="4"/>
-<circle cx="500" cy="650" r="7" fill="url(#gold)"/><circle cx="500" cy="700" r="7" fill="url(#gold)"/>
-<!-- chest logo badge -->
-<g transform="translate(590 620) rotate(-6)">
-  <rect x="-44" y="-20" width="88" height="40" rx="10" fill="#f000e8"/>
-  <text x="0" y="10" font-family="${FONT}" font-size="26" font-style="italic" fill="#fff" text-anchor="middle">Y888</text>
-</g>
-<!-- shoulder pads -->
-<path d="M330 520 Q360 480 410 474" stroke="#ff4df6" stroke-width="10" fill="none" stroke-linecap="round"/>
-<path d="M630 520 Q600 480 550 474" stroke="#ff4df6" stroke-width="10" fill="none" stroke-linecap="round"/>
-<!-- face -->
-<ellipse cx="480" cy="335" rx="82" ry="96" fill="url(#skin)"/>
-<ellipse cx="400" cy="345" rx="14" ry="22" fill="#f2b896"/>
-<ellipse cx="560" cy="345" rx="14" ry="22" fill="#f2b896"/>
-<!-- eyes -->
-<g>
-  <path d="M428 330 Q448 312 470 330 Q448 346 428 330 Z" fill="#fff"/>
-  <path d="M490 330 Q512 312 532 330 Q512 346 490 330 Z" fill="#fff"/>
-  <circle cx="450" cy="330" r="11" fill="#b000d9"/><circle cx="510" cy="330" r="11" fill="#b000d9"/>
-  <circle cx="450" cy="330" r="5" fill="#1a0010"/><circle cx="510" cy="330" r="5" fill="#1a0010"/>
-  <circle cx="454" cy="326" r="3.5" fill="#fff"/><circle cx="514" cy="326" r="3.5" fill="#fff"/>
-  <path d="M424 328 Q448 306 474 326" stroke="#1a0010" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M486 326 Q512 306 536 328" stroke="#1a0010" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M428 302 Q448 292 468 300" stroke="#3a1530" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M492 300 Q512 292 532 302" stroke="#3a1530" stroke-width="5" fill="none" stroke-linecap="round"/>
-</g>
-<path d="M480 340 Q476 362 486 366" stroke="#d48c6c" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="432" cy="370" rx="16" ry="8" fill="#ff6fa8" opacity=".35"/>
-<ellipse cx="528" cy="370" rx="16" ry="8" fill="#ff6fa8" opacity=".35"/>
-<path d="M454 386 Q480 410 506 386 Q480 398 454 386 Z" fill="#d6246e"/>
-<path d="M462 389 Q480 396 498 389" stroke="#fff" stroke-width="3" fill="none"/>
-<!-- bangs -->
-<path d="M396 318 C392 230 450 214 494 220 C556 226 580 270 566 320 C548 290 530 262 500 252 C500 280 470 292 440 272 C430 296 410 306 396 318 Z" fill="url(#hair)"/>
-<path d="M470 228 C520 228 548 250 560 284" stroke="#ff4df6" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
-<!-- headset -->
-<path d="M384 330 C376 200 584 200 576 330" stroke="#1a0d1e" stroke-width="22" fill="none"/>
-<path d="M384 330 C376 200 584 200 576 330" stroke="#f000e8" stroke-width="7" fill="none" filter="url(#neon)"/>
-<rect x="366" y="310" width="40" height="72" rx="18" fill="#1a0d1e" stroke="#f000e8" stroke-width="5"/>
-<rect x="554" y="310" width="40" height="72" rx="18" fill="#1a0d1e" stroke="#f000e8" stroke-width="5"/>
-<path d="M386 372 Q400 420 448 412" stroke="#1a0d1e" stroke-width="8" fill="none" stroke-linecap="round"/>
-<circle cx="452" cy="411" r="8" fill="#f000e8"/>
-<!-- raised arm holding the phone -->
-<path d="M335 540 Q270 600 262 650 Q256 690 290 690 Q320 680 330 620 L360 560 Z" fill="url(#jacket)" stroke="#f000e8" stroke-width="3"/>
-<path d="M262 650 Q232 560 240 470 L290 462 Q296 560 300 640 Z" fill="url(#jacket)" stroke="#f000e8" stroke-width="3"/>
-<rect x="236" y="452" width="60" height="22" rx="8" fill="#f000e8" transform="rotate(-4 266 463)"/>
-`;
-
-const hero = () => {
-  const W = 800, H = 800;
-  const body = `
-<circle cx="440" cy="420" r="360" fill="url(#glowPink)"/>
-<circle cx="450" cy="430" r="300" fill="none" stroke="#f000e8" stroke-width="3" opacity=".5" filter="url(#neon)"/>
-<circle cx="450" cy="430" r="240" fill="none" stroke="#8b00ff" stroke-width="2" opacity=".5"/>
-<ellipse cx="450" cy="800" rx="330" ry="60" fill="#f000e8" opacity=".35" filter="url(#blur30)"/>
-${suit("spade", 690, 150, 1.1, "#ff7bf8")}
-${suit("heart", 640, 70, 0.8, "#ff3da8")}
-${suit("diamond", 735, 330, 0.7, "#b000d9")}
-${suit("club", 120, 560, 0.7, "#a64dff")}
-${mascot()}
-${phone(262, 360, 150, 270, -9)}
-<!-- hand over the phone -->
-<path d="M208 455 Q206 425 232 420 L300 430 Q320 440 312 470 L240 486 Q212 484 208 455 Z" fill="url(#skin)" stroke="#d48c6c" stroke-width="2"/>
-<path d="M300 432 Q326 412 330 394 Q332 384 322 388 Q310 404 292 416" fill="url(#skin)" stroke="#d48c6c" stroke-width="2"/>
-${crown(150, 130, 0.62)}
-${chip(700, 560, 42, "#f000e8", "#7a0085", 12)}
-${chip(120, 700, 34, "#8b00ff", "#3b006b", -18)}
-${chip(745, 460, 26, "#ffc83a", "#9a5a00", 20)}
-${chip(70, 300, 24, "#f000e8", "#7a0085", 30)}
-<circle cx="610" cy="210" r="5" fill="#fff" filter="url(#neon)"/>
-<circle cx="350" cy="120" r="4" fill="#fff" filter="url(#neon)"/>
-<circle cx="760" cy="640" r="4" fill="#fff" filter="url(#neon)"/>
-`;
-  return svg(W, H, body);
 };
 
 /* ------------------------------------------------------------------ */
@@ -324,115 +197,9 @@ ${chip(400, 330, 30, "#ffc83a", "#9a5a00", 10)}${chip(80, 90, 24, "#f000e8", "#7
 };
 
 /* ------------------------------------------------------------------ */
-/* Section illustrations                                               */
-/* ------------------------------------------------------------------ */
-const controllerCrown = () =>
-  svg(640, 560, `
-<circle cx="320" cy="300" r="260" fill="url(#glowPink)"/>
-<ellipse cx="320" cy="430" rx="250" ry="70" fill="none" stroke="#f000e8" stroke-width="6" filter="url(#neon)"/>
-<ellipse cx="320" cy="430" rx="200" ry="50" fill="none" stroke="#8b00ff" stroke-width="3" opacity=".7"/>
-<g transform="translate(320 340) rotate(-10)" filter="url(#shadow)">
-  <path d="M-200 -50 C-200 -120 -130 -132 -80 -112 L80 -112 C130 -132 200 -120 200 -50 L226 90 C236 156 160 170 128 116 L94 66 L-94 66 L-128 116 C-160 170 -236 156 -226 90 Z" fill="url(#purple)" stroke="#d29bff" stroke-width="5"/>
-  <path d="M-196 -50 C-196 -110 -130 -124 -80 -106 L80 -106" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="8"/>
-  <rect x="-150" y="-40" width="84" height="26" rx="8" fill="#1a0d1e"/><rect x="-121" y="-69" width="26" height="84" rx="8" fill="#1a0d1e"/>
-  <circle cx="110" cy="-62" r="18" fill="#f000e8"/><circle cx="148" cy="-26" r="18" fill="#f000e8"/>
-  <circle cx="72" cy="-26" r="18" fill="#f000e8"/><circle cx="110" cy="10" r="18" fill="#f000e8"/>
-  <circle cx="-50" cy="30" r="28" fill="#1a0d1e" stroke="#f000e8" stroke-width="4"/><circle cx="50" cy="30" r="28" fill="#1a0d1e" stroke="#f000e8" stroke-width="4"/>
-</g>
-${crown(400, 150, 0.85)}
-${suit("diamond", 560, 110, 0.7, "#ff4df6")}${suit("heart", 80, 160, 0.6, "#b000d9")}`);
-
-const giftBox = () =>
-  svg(400, 340, `
-<circle cx="200" cy="190" r="170" fill="url(#glowPink)"/>
-<g filter="url(#shadow)">
-  <rect x="70" y="150" width="190" height="150" rx="10" fill="url(#pink)"/>
-  <rect x="58" y="118" width="214" height="44" rx="8" fill="#ff4df6"/>
-  <rect x="150" y="118" width="30" height="182" fill="url(#gold)"/>
-  <path d="M165 118 C120 60 80 90 110 118 Z M165 118 C210 60 250 90 220 118 Z" fill="url(#gold)" stroke="#8a4b00" stroke-width="3"/>
-  <rect x="230" y="200" width="120" height="100" rx="8" fill="url(#purple)"/>
-  <rect x="222" y="178" width="136" height="30" rx="6" fill="#a64dff"/>
-  <rect x="279" y="178" width="22" height="122" fill="url(#gold)"/>
-</g>
-${chip(70, 300, 26, "#ffc83a", "#9a5a00", 10)}${chip(350, 130, 20, "#f000e8", "#7a0085", 0)}`);
-
-const chest = () =>
-  svg(520, 400, `
-<circle cx="270" cy="220" r="210" fill="#ffb300" opacity=".35" filter="url(#blur30)"/>
-<g filter="url(#shadow)">
-  <path d="M110 170 Q270 60 430 170 L430 200 L110 200 Z" fill="#8d4a1f" stroke="url(#gold)" stroke-width="10"/>
-  <ellipse cx="270" cy="185" rx="150" ry="40" fill="url(#gold)"/>
-  ${Array.from({ length: 16 }, (_, i) => `<ellipse cx="${150 + (i % 8) * 34}" cy="${168 + Math.floor(i / 8) * 18}" rx="20" ry="8" fill="#ffd75a" stroke="#b37400" stroke-width="2"/>`).join("")}
-  <rect x="100" y="200" width="340" height="150" rx="14" fill="#6d3412" stroke="url(#gold)" stroke-width="10"/>
-  <rect x="100" y="240" width="340" height="16" fill="url(#goldSide)"/>
-  <rect x="245" y="230" width="50" height="60" rx="8" fill="url(#gold)" stroke="#8a4b00" stroke-width="3"/>
-  <circle cx="270" cy="255" r="8" fill="#3b1a00"/>
-</g>
-${[[70, 360], [470, 350], [430, 380], [120, 385]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="11" fill="url(#gold)" stroke="#b37400" stroke-width="2" transform="rotate(${i * 12} ${x} ${y})"/>`).join("")}
-${crown(270, 70, 0.4)}`);
-
-const downloadPhone = () =>
-  svg(600, 600, `
-<circle cx="300" cy="300" r="270" fill="url(#glowPink)"/>
-<ellipse cx="300" cy="540" rx="220" ry="40" fill="none" stroke="#f000e8" stroke-width="5" filter="url(#neon)"/>
-${phone(330, 290, 230, 420, 10)}
-<g transform="translate(150 380)" filter="url(#shadow)">
-  <circle r="80" fill="url(#pink)"/>
-  <path d="M0 -40 L0 22 M-28 -4 L0 26 L28 -4" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="-36" y="34" width="72" height="12" rx="6" fill="#fff"/>
-</g>
-${chip(520, 140, 30, "#ffc83a", "#9a5a00", 10)}${chip(90, 170, 24, "#8b00ff", "#3b006b", -10)}`);
-
-const headset = () =>
-  svg(520, 420, `
-<circle cx="260" cy="220" r="200" fill="url(#glowPink)"/>
-<g filter="url(#shadow)">
-  <path d="M120 250 C110 80 410 80 400 250" stroke="#1a0d1e" stroke-width="36" fill="none" stroke-linecap="round"/>
-  <path d="M120 250 C110 80 410 80 400 250" stroke="url(#purple)" stroke-width="22" fill="none" stroke-linecap="round"/>
-  <path d="M120 250 C110 80 410 80 400 250" stroke="#f000e8" stroke-width="5" fill="none" filter="url(#neon)"/>
-  <rect x="78" y="220" width="90" height="140" rx="40" fill="#1a0d1e" stroke="#f000e8" stroke-width="6"/>
-  <rect x="352" y="220" width="90" height="140" rx="40" fill="#1a0d1e" stroke="#f000e8" stroke-width="6"/>
-  <rect x="98" y="244" width="50" height="92" rx="24" fill="url(#pink)"/>
-  <rect x="372" y="244" width="50" height="92" rx="24" fill="url(#pink)"/>
-  <path d="M120 350 Q150 410 240 400" stroke="#1a0d1e" stroke-width="12" fill="none" stroke-linecap="round"/>
-  <circle cx="246" cy="398" r="14" fill="#f000e8"/>
-</g>`);
-
-const shieldArt = () =>
-  svg(400, 400, `
-<circle cx="200" cy="200" r="180" fill="url(#glowPink)"/>
-<g filter="url(#shadow)">
-  <path d="M200 50 L320 96 L320 200 C320 280 260 330 200 356 C140 330 80 280 80 200 L80 96 Z" fill="url(#pink)" stroke="#ffb3fb" stroke-width="6"/>
-  <path d="M200 76 L298 114 L298 200 C298 266 250 308 200 330 Z" fill="#fff" opacity=".12"/>
-  <path d="M140 204 L184 248 L266 160" stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</g>`);
-
-const og = () =>
-  svg(1200, 630, `
-<rect width="1200" height="630" fill="#080609"/>
-<circle cx="900" cy="320" r="380" fill="url(#glowPink)"/>
-<text x="80" y="230" font-family="${FONT}" font-size="120" font-style="italic" fill="#f000e8" filter="url(#neon)">Y888</text>
-<text x="80" y="330" font-family="${FONT}" font-size="64" fill="#fff">Game APK Download</text>
-<text x="80" y="410" font-family="Arial, sans-serif" font-size="40" fill="#d0c8d3">Slots · Cards · Fishing · Mini Games</text>
-<rect x="80" y="460" width="360" height="80" rx="40" fill="#f000e8"/>
-<text x="260" y="512" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">for Android</text>
-${phone(930, 330, 230, 420, 8)}
-${crown(760, 130, 0.5)}`);
-
-/* ------------------------------------------------------------------ */
 /* Render                                                              */
 /* ------------------------------------------------------------------ */
-const jobs = [
-  ["hero/y888-hero-mascot.webp", hero(), 800, 85],
-  ["images/controller-crown.webp", controllerCrown(), 640, 80],
-  ["images/gift-box.webp", giftBox(), 400, 80],
-  ["images/treasure-chest.webp", chest(), 520, 80],
-  ["images/download-phone.webp", downloadPhone(), 600, 80],
-  ["images/support-headset.webp", headset(), 520, 80],
-  ["images/shield.webp", shieldArt(), 400, 80],
-  ["images/crown.webp", svg(300, 220, crown(150, 120, 1)), 300, 80],
-  ...Object.entries(games).map(([k, fn]) => [`games/${k}.webp`, fn(), 480, 78]),
-];
+const jobs = Object.entries(games).map(([k, fn]) => [`games/${k}.webp`, fn(), 480, 78]);
 
 for (const [out, source, width, quality] of jobs) {
   const file = pub(out);
@@ -444,8 +211,3 @@ for (const [out, source, width, quality] of jobs) {
   console.log(`${out.padEnd(34)} ${info.width}x${info.height}  ${(info.size / 1024).toFixed(1)} KB`);
 }
 
-const ogInfo = await sharp(Buffer.from(og()), { density: 72 })
-  .resize({ width: 1200 })
-  .jpeg({ quality: 82, mozjpeg: true })
-  .toFile(pub("images/og-image.jpg"));
-console.log(`images/og-image.jpg                ${ogInfo.width}x${ogInfo.height}  ${(ogInfo.size / 1024).toFixed(1)} KB`);

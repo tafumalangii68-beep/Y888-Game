@@ -46,10 +46,10 @@ export default function AboutPage() {
             </ul>
           </div>
           <Image
-            src="/images/controller-crown.webp"
+            src="/images/controller-crown-3d.webp"
             alt="Glowing purple game controller with a golden crown representing Y888"
-            width={640}
-            height={560}
+            width={800}
+            height={700}
             preload
             sizes="(min-width:1024px) 560px, 90vw"
             className="mx-auto h-auto w-full max-w-[560px]"
@@ -119,10 +119,10 @@ export default function AboutPage() {
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
         <CtaBanner
           title="Join the Y888 Gaming Community and Enjoy the Best Games!"
-          image="/images/gift-box.webp"
+          image="/images/gift-boxes.webp"
           imageAlt="Y888 gift boxes"
-          imageW={400}
-          imageH={340}
+          imageW={640}
+          imageH={552}
           action={
             <ButtonLink href="/download">
               Download APK <ArrowRight className="size-4" aria-hidden />

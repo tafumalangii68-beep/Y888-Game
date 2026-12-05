@@ -78,14 +78,16 @@ export default function FeaturesPage() {
       </section>
 
       <section className="mx-auto mt-16 max-w-4xl px-4 sm:px-6">
-        <div className="card relative overflow-hidden px-6 pt-6 pb-10 text-center">
-          <div
-            className="absolute inset-x-0 bottom-0 h-40"
-            style={{ background: "radial-gradient(ellipse at bottom, rgb(240 0 232 / .35), transparent 70%)" }}
-            aria-hidden
+        <div className="card relative overflow-hidden px-6 pb-10 text-center">
+          <Image
+            src="/images/play-smart-banner.webp"
+            alt="Golden crown with pink gems on a glowing neon pink light wave"
+            width={1600}
+            height={533}
+            sizes="(min-width:896px) 850px, 92vw"
+            className="relative -mx-6 h-auto w-[calc(100%+3rem)] max-w-none"
           />
-          <Image src="/images/crown.webp" alt="Golden Y888 crown" width={300} height={220} sizes="160px" className="relative mx-auto h-auto w-40" />
-          <h2 className="relative mt-2 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="relative -mt-2 text-3xl font-extrabold sm:text-4xl">
             Play Smart, Play <span className="text-pink text-glow">Y888</span>
           </h2>
           <p className="relative mx-auto mt-3 max-w-lg text-muted">Download the app safely and set your own limits before you start.</p>

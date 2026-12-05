@@ -44,10 +44,10 @@ export default function GamesPage() {
         <CtaBanner
           title="Endless Fun with Y888"
           text="Get the Android app and explore every category. Remember to play within your limits."
-          image="/images/treasure-chest.webp"
+          image="/images/treasure-chest-gold.webp"
           imageAlt="Treasure chest full of gold coins"
-          imageW={520}
-          imageH={400}
+          imageW={800}
+          imageH={616}
           action={
             <ButtonLink href="/download">
               Download APK <ArrowRight className="size-4" aria-hidden />

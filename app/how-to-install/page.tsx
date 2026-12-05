@@ -1,6 +1,6 @@
-import { ArrowRight, CheckCircle2, Download, FileText, Gamepad2, Settings, ShieldCheck, Smartphone, Wand2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, Smartphone } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
-import { FeatureCard } from "@/components/FeatureCard";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -14,12 +14,12 @@ export const metadata = pageMetadata({
 });
 
 const steps = [
-  { icon: Settings, title: "Go to Settings on your device", detail: "Open Settings → Apps (or Security) → Special app access." },
-  { icon: ShieldCheck, title: "Enable Unknown Sources", detail: "Choose your browser and turn on “Allow from this source”." },
-  { icon: Download, title: "Download the Y888 APK", detail: "Tap Download APK on our Download page and wait for it to finish." },
-  { icon: FileText, title: "Open the File", detail: "Open the APK from your notifications or the Downloads folder." },
-  { icon: Wand2, title: "Tap Install", detail: "Confirm the installation and wait a few seconds." },
-  { icon: Gamepad2, title: "Start Playing!", detail: "Open Y888, log in or register, and set your limits." },
+  { title: "Go to Settings on your device", detail: "Open Settings → Apps (or Security) → Special app access." },
+  { title: "Enable Unknown Sources", detail: "Choose your browser and turn on “Allow from this source”." },
+  { title: "Download the Y888 APK", detail: "Tap Download APK on our Download page and wait for it to finish." },
+  { title: "Open the File", detail: "Open the APK from your notifications or the Downloads folder." },
+  { title: "Tap Install", detail: "Confirm the installation and wait a few seconds." },
+  { title: "Start Playing!", detail: "Open Y888, log in or register, and set your limits." },
 ];
 
 const tips = [
@@ -37,8 +37,20 @@ export default function HowToInstallPage() {
       <section aria-label="Installation steps" className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
         <ol className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title}>
-              <FeatureCard icon={s.icon} title={s.title} description={s.detail} step={i + 1} className="h-full" />
+            <li key={s.title} className="card card-hover relative flex flex-col items-center px-3 pt-5 pb-5 text-center sm:px-4">
+              <span className="absolute -top-3.5 left-1/2 z-10 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-pink text-sm font-extrabold text-white shadow-[0_0_10px_#f000e8]">
+                {i + 1}
+              </span>
+              <Image
+                src={`/install/step-${i + 1}.webp`}
+                alt={`Step ${i + 1}: ${s.title}`}
+                width={420}
+                height={420}
+                sizes="(min-width:640px) 220px, 42vw"
+                className="h-auto w-full max-w-[200px]"
+              />
+              <h3 className="mt-2 text-[17px] leading-snug font-bold text-white">{s.title}</h3>
+              <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{s.detail}</p>
             </li>
           ))}
         </ol>

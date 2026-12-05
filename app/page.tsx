@@ -94,10 +94,10 @@ export default function HomePage() {
 
           <div className="relative mx-auto w-full max-w-[400px] sm:max-w-[520px] lg:max-w-[600px]">
             <Image
-              src="/hero/y888-hero-mascot.webp"
-              alt="Y888 gaming mascot holding a smartphone showing the Y888 game app, with a gold crown and gaming chips"
-              width={800}
-              height={800}
+              src="/hero/y888-hero-girl.webp"
+              alt="Y888 gaming mascot in a black and pink jacket holding a smartphone with the Y888 app, with a gold crown, chips and coins"
+              width={1000}
+              height={1000}
               preload
               fetchPriority="high"
               sizes="(min-width:1024px) 600px, (min-width:640px) 520px, 92vw"
@@ -163,10 +163,10 @@ export default function HomePage() {
             </div>
           </div>
           <Image
-            src="/images/controller-crown.webp"
-            alt="Purple Y888 game controller with a golden crown"
-            width={640}
-            height={560}
+            src="/images/controller-crown-3d.webp"
+            alt="Purple neon game controller wearing a golden crown"
+            width={800}
+            height={700}
             sizes="(min-width:1024px) 440px, 90vw"
             className="mx-auto h-auto w-full max-w-[440px]"
           />
@@ -191,10 +191,10 @@ export default function HomePage() {
         <CtaBanner
           title="Join the Y888 Gaming Community and Enjoy the Best Games!"
           text="Get the Android app, follow the safe installation steps and start exploring."
-          image="/images/gift-box.webp"
+          image="/images/gift-boxes.webp"
           imageAlt="Pink and purple Y888 gift boxes"
-          imageW={400}
-          imageH={340}
+          imageW={640}
+          imageH={552}
           action={
             <ButtonLink href="/download">
               Download APK <ArrowRight className="size-4" aria-hidden />
@@ -209,7 +209,7 @@ export default function HomePage() {
           "@type": "Organization",
           name: siteConfig.name,
           url: siteConfig.url,
-          logo: absoluteUrl("/icon.svg"),
+          logo: absoluteUrl("/brand/y888-logo-240.webp"),
         }}
       />
     </>

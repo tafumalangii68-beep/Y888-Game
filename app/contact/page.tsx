@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock, Mail, MapPin, Share2 } from "lucide-react";
+import { Clock, Mail, Share2 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
@@ -26,7 +26,6 @@ export default function ContactPage() {
       ),
     },
     { icon: Clock, label: "Support", value: hours ?? "Account issues: use the in-app support channel" },
-    { icon: MapPin, label: "Our Location", value: location },
   ];
 
   return (
@@ -46,6 +45,13 @@ export default function ContactPage() {
               </div>
             </div>
           ))}
+          <div className="card flex items-center gap-3 py-2 pr-5 pl-2">
+            <Image src="/images/location-pin.webp" alt="Neon pink map location pin" width={480} height={360} sizes="112px" className="h-auto w-24 shrink-0 sm:w-28" />
+            <div>
+              <h2 className="font-bold text-white">Our Location</h2>
+              <p className="text-[15px] text-muted">{location}</p>
+            </div>
+          </div>
           {siteConfig.social.length > 0 && (
             <div className="card p-5">
               <h2 className="flex items-center gap-2 font-bold">
@@ -68,7 +74,7 @@ export default function ContactPage() {
 
       <section className="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
         <div className="card relative flex flex-col items-center gap-4 overflow-hidden p-6 sm:flex-row sm:justify-around">
-          <Image src="/images/support-headset.webp" alt="Glowing Y888 support headset" width={520} height={420} sizes="240px" className="h-auto w-52 sm:w-60" />
+          <Image src="/images/support-headset-neon.webp" alt="Glowing Y888 support headset" width={640} height={516} sizes="240px" className="h-auto w-52 sm:w-60" />
           <div className="text-center sm:text-left">
             <h2 className="text-2xl font-extrabold sm:text-3xl">
               Our team is here

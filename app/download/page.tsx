@@ -61,10 +61,10 @@ export default function DownloadPage() {
       <section className="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
         <div className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
           <Image
-            src="/images/download-phone.webp"
+            src="/images/download-phone-app.webp"
             alt="Smartphone showing the Y888 Game app next to a pink download icon"
-            width={600}
-            height={600}
+            width={900}
+            height={900}
             preload
             sizes="(min-width:768px) 460px, 86vw"
             className="mx-auto h-auto w-full max-w-[460px]"
@@ -157,7 +157,15 @@ export default function DownloadPage() {
       <section className="mx-auto mt-14 max-w-5xl px-4 sm:px-6">
         <div className="card relative overflow-hidden p-8 text-center sm:p-10">
           <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at top, rgb(240 0 232 / .22), transparent 65%)" }} aria-hidden />
-          <h2 className="relative text-3xl font-extrabold">
+          <Image
+            src="/images/crown-gold.webp"
+            alt="Golden crown with a pink diamond"
+            width={600}
+            height={437}
+            sizes="220px"
+            className="relative mx-auto -mt-2 h-auto w-44 sm:w-52"
+          />
+          <h2 className="relative mt-1 text-3xl font-extrabold">
             Ready to Play <span className="text-pink text-glow">Y888</span>?
           </h2>
           <p className="relative mx-auto mt-3 max-w-lg text-muted">

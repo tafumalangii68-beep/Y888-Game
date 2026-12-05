@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="mt-20 border-t border-line/40 bg-bg-2">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo />
+          <Logo height={60} />
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted">
             An independent guide to the Y888 Game app for Android — games, features, download and installation help.
           </p>

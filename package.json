@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "images": "node scripts/build-images.mjs"
+    "images": "node scripts/build-images.mjs",
+    "logo": "node scripts/build-logo.mjs",
+    "photos": "node scripts/process-photos.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",

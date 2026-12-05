@@ -10,7 +10,9 @@ npm run build      # production build
 npm start          # serve production build
 npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
-npm run images     # re-render original artwork (scripts/build-images.mjs) to WebP
+npm run photos     # optimize artwork in assets/photos/ into public/ (edge fade + WebP)
+npm run logo       # rebuild the transparent logo from assets/brand/
+npm run images     # re-render the SVG game-card art (scripts/build-images.mjs)
 ```
 
 ## Configuration
@@ -33,6 +35,11 @@ components/          Header, Footer, NavLinks, MobileMenu, ButtonLink, GameCard,
                      FeatureCard, PageHeader, Breadcrumbs, FaqAccordion, DownloadButton,
                      CtaBanner, LegalLayout, GameFilter, ContactForm, JsonLd
 lib/                 site config, games, FAQs, SEO helper
-public/hero|games|images/   optimized WebP artwork (+ og-image.jpg)
-scripts/build-images.mjs    SVG source for all artwork
+assets/photos/       original artwork (sources for `npm run photos`)
+assets/brand/        original logo (source for `npm run logo`)
+public/hero, images, install, brand/   optimized WebP output (+ og-y888.jpg)
+public/games/        SVG-rendered game cards (scripts/build-images.mjs)
+
+Images are given new file names whenever their content changes, so the
+Next.js image cache, CDNs and browsers never serve an old version.
 ```
