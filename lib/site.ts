@@ -18,7 +18,7 @@ const env = (value: string | undefined) => {
 export const siteConfig = {
   name: "Y888 Game",
   shortName: "Y888",
-  url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://www.y888game.example").replace(/\/$/, ""),
+  url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://www.y888win.pk").replace(/\/$/, ""),
   description:
     "Y888 Game for Android: discover Slots, Cards, Fishing and Mini Games, read the APK download and installation guide, and play responsibly.",
   locale: "en_PK",
