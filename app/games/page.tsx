@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -8,6 +9,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { gameCategories, games } from "@/lib/games";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
   title: "Y888 Games – Aviator, Slots, Cards, Fishing & Mini Games",
@@ -26,7 +28,8 @@ export default function GamesPage() {
         <p className="leading-relaxed text-muted">
           The Y888 Game app groups its titles into simple categories so you can jump straight to the style you enjoy. From fast Aviator rounds
           to classic slot reels, card tables and colourful fishing games, here is an overview of what you will find. The exact catalogue inside
-          the app can change over time.
+          the app can change over time. New to the app? <Link href="/download" className="text-pink underline underline-offset-2">Download the Y888 APK</Link> first, then follow our{" "}
+          <Link href="/how-to-install" className="text-pink underline underline-offset-2">installation guide</Link>, and see the <Link href="/features" className="text-pink underline underline-offset-2">app features</Link> that make it easy to use.
         </p>
       </section>
 
@@ -69,6 +72,7 @@ export default function GamesPage() {
           })),
         }}
       />
+      <RelatedPages current="/games" />
     </>
   );
 }

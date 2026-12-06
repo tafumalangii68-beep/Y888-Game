@@ -7,6 +7,7 @@ import { FeatureCard } from "@/components/FeatureCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
   title: "About Y888 Game – Android Gaming Platform",
@@ -131,6 +132,7 @@ export default function AboutPage() {
           }
         />
       </section>
+      <RelatedPages current="/about" />
     </>
   );
 }

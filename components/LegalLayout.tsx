@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AlertTriangle, ClipboardCheck, HeartHandshake, ShieldCheck, ShieldHalf } from "lucide-react";
 import { PageHeader } from "./PageHeader";
+import { RelatedPages } from "./RelatedPages";
 
 const related = [
   { href: "/terms-and-conditions", icon: ClipboardCheck, title: "Terms of Use", text: "Rules for using this website." },
@@ -48,6 +49,7 @@ export function LegalLayout({ title, subtitle, path, crumb, updated, children }:
           </div>
         </aside>
       </div>
+      <RelatedPages current={path} />
     </>
   );
 }

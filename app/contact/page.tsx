@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Clock, Mail, Share2 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
   title: "Contact Y888 Game Support",
@@ -83,11 +85,12 @@ export default function ContactPage() {
             </h2>
             <p className="mt-2 max-w-sm text-muted">
               We answer questions about this website, the download and installation. For account or payment issues, contact the app&apos;s official
-              support.
+              support. Many answers are already in our <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> and <Link href="/how-to-install" className="text-pink underline underline-offset-2">installation guide</Link>.
             </p>
           </div>
         </div>
       </section>
+      <RelatedPages current="/contact" />
     </>
   );
 }

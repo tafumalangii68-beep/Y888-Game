@@ -7,6 +7,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { FeatureCard } from "@/components/FeatureCard";
 import { GameCard } from "@/components/GameCard";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedPages } from "@/components/RelatedPages";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   AppScreenshotsSection,
@@ -209,6 +210,8 @@ export default function HomePage() {
       </section>
 
       <FinalThoughtsSection />
+
+      <RelatedPages current="/" />
 
       {/* ---------------- CTA ---------------- */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">

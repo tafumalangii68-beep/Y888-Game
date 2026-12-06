@@ -18,6 +18,7 @@ import {
 import { ButtonLink } from "@/components/ButtonLink";
 import { DownloadButton } from "@/components/DownloadButton";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedPages } from "@/components/RelatedPages";
 import { PageHeader } from "@/components/PageHeader";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { allScreenshots } from "@/lib/screenshots";
@@ -211,6 +212,7 @@ export default function DownloadPage() {
           ...(apk.downloadUrl ? { downloadUrl: apk.downloadUrl } : {}),
         }}
       />
+      <RelatedPages current="/download" />
     </>
   );
 }

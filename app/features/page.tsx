@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, BellRing, Gauge, LayoutGrid, Lock, MousePointerClick, Navigation, RefreshCw, Smartphone, UserCog } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { FeatureCard } from "@/components/FeatureCard";
@@ -6,6 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
   title: "Y888 Game Features – Fast, Simple & Mobile Optimized",
@@ -91,12 +93,15 @@ export default function FeaturesPage() {
           <h2 className="relative -mt-2 text-3xl font-extrabold sm:text-4xl">
             Play Smart, Play <span className="text-pink text-glow">Y888</span>
           </h2>
-          <p className="relative mx-auto mt-3 max-w-lg text-muted">Download the app safely and set your own limits before you start.</p>
+          <p className="relative mx-auto mt-3 max-w-lg text-muted">Download the app safely and set your own limits before you start. Browse the{" "}
+            <Link href="/games" className="text-pink underline underline-offset-2">Y888 games</Link>, read the <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> or check our <Link href="/responsible-gaming" className="text-pink underline underline-offset-2">responsible gaming</Link> tips.
+          </p>
           <ButtonLink href={siteConfig.apk.downloadUrl} className="relative mt-6">
             Get the APK <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>
       </section>
+      <RelatedPages current="/features" />
     </>
   );
 }

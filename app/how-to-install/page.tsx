@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Smartphone } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
+import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
   title: "How to Install Y888 Game APK on Android – Step by Step",
@@ -63,7 +65,7 @@ export default function HowToInstallPage() {
           </span>
           <div className="flex-1">
             <p className="text-xl font-bold">That&apos;s it! Enjoy Y888 Game on your Android device.</p>
-            <p className="mt-1 text-muted">Remember: Y888 is for players aged 18+. Play for fun and within your limits.</p>
+            <p className="mt-1 text-muted">Remember: Y888 is for players aged 18+. Play for fun and within your limits. Stuck? Read the <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> or <Link href="/contact" className="text-pink underline underline-offset-2">contact us</Link>.</p>
           </div>
           <ButtonLink href="/download">
             Go to Download <ArrowRight className="size-4" aria-hidden />
@@ -91,6 +93,7 @@ export default function HowToInstallPage() {
           step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.detail })),
         }}
       />
+      <RelatedPages current="/how-to-install" />
     </>
   );
 }
