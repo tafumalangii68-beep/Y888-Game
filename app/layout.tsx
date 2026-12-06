@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   keywords: ["Y888 Game", "Y888 Game APK", "Y888 Game Download", "Y888 APK Download", "Y888 Game for Android", "Y888 App Pakistan"],
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },
+  verification: { google: "GRsIg1UmK48GHHYDwevJqGhzp6EthGDJ2mmdjN1MqSM" },
 };
 
 export const viewport: Viewport = {
