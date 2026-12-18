@@ -61,9 +61,9 @@ export function MobileMenu() {
             </ul>
           </nav>
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <a href={siteConfig.loginUrl} target="_blank" rel="nofollow noopener noreferrer" onClick={close} className="btn btn-outline">
+            <Link href="/login" onClick={close} className="btn btn-outline">
               Login
-            </a>
+            </Link>
             <a href={siteConfig.registerUrl} target="_blank" rel="nofollow noopener noreferrer" onClick={close} className="btn btn-primary">
               Register
             </a>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, ShieldAlert } from "lucide-react";
-import { legalNav, mainNav, siteConfig } from "@/lib/site";
+import { legalNav, extraNav, mainNav, siteConfig } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -21,7 +21,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="text-base font-bold text-fg">Quick Links</h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[15px] text-muted">
-            {mainNav.map((l) => (
+            {[...mainNav, ...extraNav].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-pink">
                   {l.label}

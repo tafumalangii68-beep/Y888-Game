@@ -69,6 +69,13 @@ export const pages: Record<string, PageInfo> = {
     image: "/images/support-headset-neon.webp",
     imageAlt: "Neon support headset",
   },
+  "/login": {
+    href: "/login",
+    title: "Y888 Game Login",
+    description: "How to sign in with your phone or email, use code login and fix login problems.",
+    image: "/screenshots/y888-app-login.webp",
+    imageAlt: "Y888 app login screen with phone number or email and password fields",
+  },
   "/responsible-gaming": {
     href: "/responsible-gaming",
     title: "Responsible Gaming",
@@ -87,8 +94,9 @@ export const relatedMap: Record<string, string[]> = {
   "/games": ["/download", "/how-to-install", "/features", "/responsible-gaming"],
   "/features": ["/games", "/download", "/about", "/faqs"],
   "/download": ["/how-to-install", "/faqs", "/games", "/responsible-gaming"],
-  "/how-to-install": ["/download", "/faqs", "/games", "/contact"],
-  "/faqs": ["/how-to-install", "/download", "/contact", "/responsible-gaming"],
+  "/how-to-install": ["/download", "/login", "/faqs", "/games"],
+  "/login": ["/download", "/how-to-install", "/faqs", "/responsible-gaming"],
+  "/faqs": ["/how-to-install", "/download", "/login", "/contact"],
   "/contact": ["/faqs", "/how-to-install", "/about", "/responsible-gaming"],
   "/responsible-gaming": ["/faqs", "/contact", "/about", "/download"],
   "/privacy-policy": legal,
@@ -106,6 +114,7 @@ export const pageImages: Record<string, string[]> = {
   "/games": ["/images/treasure-chest-gold.webp", ...games, "/games/arcade.webp"],
   "/features": ["/images/play-smart-banner.webp"],
   "/download": ["/images/download-phone-app.webp", "/images/crown-gold.webp"],
+  "/login": ["/screenshots/y888-app-login.webp"],
   "/how-to-install": steps,
   "/contact": ["/images/support-headset-neon.webp"],
 };

@@ -59,6 +59,9 @@ export const mainNav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** Extra pages that are not in the main menu but are linked from the header button and footer. */
+export const extraNav = [{ label: "Login", href: "/login" }] as const;
+
 export const legalNav = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
