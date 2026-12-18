@@ -39,7 +39,6 @@ export const siteConfig = {
   contact: {
     email: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) ?? "worldwebsites906@gmail.com",
     hours: env(process.env.NEXT_PUBLIC_SUPPORT_HOURS),
-    location: env(process.env.NEXT_PUBLIC_LOCATION) ?? "Pakistan",
   },
   social: [
     { label: "Facebook", href: env(process.env.NEXT_PUBLIC_FACEBOOK_URL) },

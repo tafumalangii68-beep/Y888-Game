@@ -107,5 +107,5 @@ export const pageImages: Record<string, string[]> = {
   "/features": ["/images/play-smart-banner.webp"],
   "/download": ["/images/download-phone-app.webp", "/images/crown-gold.webp"],
   "/how-to-install": steps,
-  "/contact": ["/images/support-headset-neon.webp", "/images/location-pin.webp"],
+  "/contact": ["/images/support-headset-neon.webp"],
 };

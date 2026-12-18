@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, ShieldAlert } from "lucide-react";
+import { Mail, ShieldAlert } from "lucide-react";
 import { legalNav, mainNav, siteConfig } from "@/lib/site";
 import { Logo } from "./Logo";
 
@@ -55,9 +55,6 @@ export function Footer() {
                 </a>
               </li>
             )}
-            <li className="flex items-center gap-2">
-              <MapPin className="size-4 text-pink" aria-hidden /> {siteConfig.contact.location}
-            </li>
             <li>
               <Link href="/contact" className="hover:text-pink">
                 Send us a message →
