@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { mainNav } from "@/lib/site";
+import { headerNav } from "@/lib/site";
 
 export function NavLinks() {
   const pathname = usePathname();
   return (
     <ul className="flex items-center gap-1 xl:gap-2">
-      {mainNav.map((item) => {
+      {headerNav.map((item) => {
         const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
         return (
           <li key={item.href}>

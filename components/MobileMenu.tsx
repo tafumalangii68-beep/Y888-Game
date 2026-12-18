@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { mainNav, siteConfig } from "@/lib/site";
+import { headerNav, siteConfig } from "@/lib/site";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -40,7 +40,7 @@ export function MobileMenu() {
         <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line/40 bg-bg/98 px-4 pb-8">
           <nav aria-label="Mobile">
             <ul className="divide-y divide-fg/5">
-              {mainNav.map((item) => {
+              {headerNav.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <li key={item.href}>

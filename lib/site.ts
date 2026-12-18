@@ -59,6 +59,19 @@ export const mainNav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** Header menu (desktop nav + mobile menu), in the order the site owner chose. */
+export const headerNav = [
+  { label: "Home", href: "/" },
+  { label: "Login", href: "/login" },
+  { label: "Download", href: "/download" },
+  { label: "Games", href: "/games" },
+  { label: "Features", href: "/features" },
+  { label: "How to Play", href: "/how-to-install" },
+  { label: "About", href: "/about" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
 /** Extra pages that are not in the main menu but are linked from the header button and footer. */
 export const extraNav = [{ label: "Login", href: "/login" }] as const;
 
