@@ -38,9 +38,9 @@ const pending = "Shown when verified";
 const details = [
   { icon: Smartphone, label: "Platform", value: "Android" },
   { icon: FileArchive, label: "File Type", value: "APK" },
-  { icon: Tag, label: "Version", value: apk.version ?? pending },
+  { icon: Tag, label: "Version", value: apk.version ? `V ${apk.version}` : pending },
   { icon: HardDrive, label: "Size", value: apk.size ?? pending },
-  { icon: BadgeCheck, label: "Requires", value: apk.minAndroid ? `Android ${apk.minAndroid}+` : pending },
+  { icon: BadgeCheck, label: "Requires", value: apk.requires ?? (apk.minAndroid ? `Android ${apk.minAndroid}+` : pending) },
   { icon: Calendar, label: "Updated", value: apk.updated ?? pending },
 ];
 
@@ -209,6 +209,7 @@ export default function DownloadPage() {
           screenshot: allScreenshots.map((s) => absoluteUrl(s.src)),
           ...(apk.version ? { softwareVersion: apk.version } : {}),
           ...(apk.size ? { fileSize: apk.size } : {}),
+          ...(apk.updatedIso ? { dateModified: apk.updatedIso } : {}),
           ...(apk.downloadUrl ? { downloadUrl: apk.downloadUrl } : {}),
         }}
       />

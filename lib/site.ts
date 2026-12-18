@@ -27,10 +27,14 @@ export const siteConfig = {
   welcomeBonus: env(process.env.NEXT_PUBLIC_WELCOME_BONUS),
   apk: {
     downloadUrl: env(process.env.NEXT_PUBLIC_APK_URL) ?? APP_LINK,
-    version: env(process.env.NEXT_PUBLIC_APK_VERSION),
-    size: env(process.env.NEXT_PUBLIC_APK_SIZE),
+    // Verified APK details (supplied by the site owner, 15 Dec 2026). Env vars override them.
+    version: env(process.env.NEXT_PUBLIC_APK_VERSION) ?? "5.1",
+    size: env(process.env.NEXT_PUBLIC_APK_SIZE) ?? "45 MB",
+    requires: env(process.env.NEXT_PUBLIC_APK_REQUIRES) ?? "Internet Connection",
     minAndroid: env(process.env.NEXT_PUBLIC_APK_MIN_ANDROID),
-    updated: env(process.env.NEXT_PUBLIC_APK_UPDATED),
+    updated: env(process.env.NEXT_PUBLIC_APK_UPDATED) ?? "15 December 2026",
+    /** ISO date of the update, for structured data. */
+    updatedIso: env(process.env.NEXT_PUBLIC_APK_UPDATED_ISO) ?? "2026-12-15",
   },
   contact: {
     email: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) ?? "worldwebsites906@gmail.com",

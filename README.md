@@ -22,7 +22,7 @@ Copy `.env.example` to `.env.local` and fill in **verified** values only:
 
 - `NEXT_PUBLIC_SITE_URL`: your real domain (used for canonical URLs, sitemap, Open Graph). **Set this before deploying.**
 - `NEXT_PUBLIC_APK_URL`: overrides the default app link (https://66y888.com/?dl=fcgw46, set as `APP_LINK` in `lib/site.ts`) used by all Download APK buttons.
-- `NEXT_PUBLIC_APK_VERSION` / `_SIZE` / `_MIN_ANDROID` / `_UPDATED`: show "Shown when verified" until set.
+- `NEXT_PUBLIC_APK_VERSION` / `_SIZE` / `_REQUIRES` / `_MIN_ANDROID` / `_UPDATED` / `_UPDATED_ISO`: override the verified APK details set in `lib/site.ts` (V 5.1, 45 MB, Internet Connection, updated 15 December 2026).
 - `NEXT_PUBLIC_SUPPORT_EMAIL`: overrides the default support email (worldwebsites906@gmail.com) shown in the footer/Contact page and used by the contact form.
 - `NEXT_PUBLIC_LOGIN_URL` / `NEXT_PUBLIC_REGISTER_URL`: override the default app link for Login/Register.
 - `NEXT_PUBLIC_WELCOME_BONUS`: only shown on the homepage card when set.
