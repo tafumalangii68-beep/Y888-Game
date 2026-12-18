@@ -28,7 +28,7 @@ import { absoluteUrl, siteConfig } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Y888 APK Download – Y888 Game for Android",
   description:
-    "Y888 APK download guide for Android: compatibility, verified APK details, download and installation steps, and security tips for downloading the Y888 Game app safely.",
+    "Y888 APK download for Android: app details, real screenshots, step-by-step installation and security tips to get the Y888 Game app safely.",
   path: "/download",
 });
 
@@ -137,8 +137,8 @@ export default function DownloadPage() {
           </h2>
           <p className="mt-3 leading-relaxed text-muted">
             The Y888 Game app for Android is distributed as an APK file — the standard Android installation package. Because it is installed
-            outside the Play Store, you need to allow installation from the source you downloaded it from. Our download button activates only
-            once a genuine, verified file has been published.
+            outside the Play Store, you need to allow installation from the source you downloaded it from. The Download APK button on this
+            page takes you to the official Y888 app link.
           </p>
         </article>
         <article className="card p-6 sm:p-8">

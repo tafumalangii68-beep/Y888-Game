@@ -1,10 +1,14 @@
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import { Highlight } from "./Highlight";
+import { JsonLd } from "./JsonLd";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
-type Props = { title: string; subtitle?: string; crumbs: Crumb[] };
+type PageType = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+type Props = { title: string; subtitle?: string; crumbs: Crumb[]; pageType?: PageType };
 
 /** Centered page heading used on every inner page (matches the design's "Y888 Features" style). */
-export function PageHeader({ title, subtitle, crumbs }: Props) {
+export function PageHeader({ title, subtitle, crumbs, pageType = "WebPage" }: Props) {
+  const path = crumbs[crumbs.length - 1]?.href ?? "/";
   return (
     <section className="relative overflow-hidden border-b border-line/15">
       <div className="bg-dots absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" aria-hidden />
@@ -20,6 +24,17 @@ export function PageHeader({ title, subtitle, crumbs }: Props) {
         </h1>
         {subtitle && <p className="mx-auto mt-3 max-w-2xl text-base text-muted sm:text-lg">{subtitle}</p>}
       </div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": pageType,
+          name: title,
+          ...(subtitle ? { description: subtitle } : {}),
+          url: absoluteUrl(path),
+          inLanguage: "en-PK",
+          isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
+        }}
+      />
     </section>
   );
 }

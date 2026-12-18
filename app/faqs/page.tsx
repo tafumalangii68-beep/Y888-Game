@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
-  title: "Y888 Game FAQs – APK, Installation & Safety Questions",
+  title: "Y888 Game FAQs – APK, Install & Safety",
   description:
     "Answers to common Y888 Game questions: what Y888 is, how to download and install the Y888 APK, Android and iOS availability, safety, age limits and support.",
   path: "/faqs",
@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function FaqsPage() {
   return (
     <>
-      <PageHeader title="Frequently Asked Questions" subtitle="Find answers to common questions" crumbs={[{ label: "FAQs", href: "/faqs" }]} />
+      <PageHeader title="Y888 Game FAQs" subtitle="Frequently asked questions about the Y888 APK, installation and safety" crumbs={[{ label: "FAQs", href: "/faqs" }]} />
       <section aria-label="Questions and answers" className="mx-auto mt-10 max-w-3xl px-4 sm:px-6">
         <FaqAccordion items={faqs} />
       </section>

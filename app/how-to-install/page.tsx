@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
-  title: "How to Install Y888 Game APK on Android – Step by Step",
+  title: "How to Install Y888 Game APK on Android",
   description:
     "Illustrated step-by-step guide to install the Y888 Game APK on Android: enable unknown sources, download the APK, open the file, tap install and start playing.",
   path: "/how-to-install",
@@ -34,7 +34,7 @@ const tips = [
 export default function HowToInstallPage() {
   return (
     <>
-      <PageHeader title="How to Install Y888" subtitle="Follow these simple steps" crumbs={[{ label: "How to Install", href: "/how-to-install" }]} />
+      <PageHeader title="How to Install Y888 Game APK" subtitle="Follow these simple steps" crumbs={[{ label: "How to Install", href: "/how-to-install" }]} />
 
       <section aria-label="Installation steps" className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
         <ol className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Gem, HeartHandshake, LifeBuoy, Rocket, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ButtonLink } from "@/components/ButtonLink";
@@ -6,7 +7,8 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { FeatureCard } from "@/components/FeatureCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
@@ -32,7 +34,7 @@ export default function AboutPage() {
           <div className="text-center lg:text-left">
             <Breadcrumbs items={[{ label: "About", href: "/about" }]} align="left" />
             <h1 className="mt-5 text-[38px] leading-tight font-extrabold tracking-tight sm:text-5xl">
-              About <span className="text-pink text-glow">Y888</span>
+              About <span className="text-pink text-glow">Y888</span> Game
             </h1>
             <p className="mt-2 text-xl font-semibold text-white/90">Your Ultimate Gaming Platform</p>
             <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted lg:mx-0">
@@ -65,7 +67,10 @@ export default function AboutPage() {
           <p className="mt-3 leading-relaxed text-muted">
             Y888 Game started from a simple idea: put the most popular mobile game styles into one easy app. Instead of installing several
             different apps, players can open Y888 and switch between Slots, Cards, Fishing, Aviator-style rounds and quick Mini Games in a
-            couple of taps. This website is an independent information hub that explains the app, how to download it safely and how to use it.
+            couple of taps. This website is an independent information hub that explains the app, how to download it safely and how to use it. Start with the{" "}
+            <Link href="/games" className="text-pink underline underline-offset-2">Y888 games</Link>, see the{" "}
+            <Link href="/features" className="text-pink underline underline-offset-2">app features</Link>, or go straight to the{" "}
+            <Link href="/download" className="text-pink underline underline-offset-2">Y888 APK download</Link>.
           </p>
         </article>
 
@@ -133,6 +138,17 @@ export default function AboutPage() {
         />
       </section>
       <RelatedPages current="/about" />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About Y888 Game",
+          description: "What the Y888 Game app is, who it's for and how this independent guide works.",
+          url: absoluteUrl("/about"),
+          inLanguage: "en-PK",
+          isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
+        }}
+      />
     </>
   );
 }

@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
-  title: "Y888 Game Features – Fast, Simple & Mobile Optimized",
+  title: "Y888 Game Features – Fast & Mobile Friendly",
   description:
     "Explore Y888 Game features: a user-friendly interface, mobile-optimized design, multiple game categories, simple navigation, account tools and regular updates.",
   path: "/features",
@@ -61,7 +61,7 @@ const detail = [
 export default function FeaturesPage() {
   return (
     <>
-      <PageHeader title="Y888 Features" subtitle="Discover what makes Y888 special" crumbs={[{ label: "Features", href: "/features" }]} />
+      <PageHeader title="Y888 Game Features" subtitle="Discover what makes Y888 special" crumbs={[{ label: "Features", href: "/features" }]} />
 
       <section aria-label="Feature highlights" className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">

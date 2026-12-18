@@ -68,7 +68,7 @@ export default function HomePage() {
               Y888 Gaming Platform
             </p>
             <h1 className="mt-5 text-[38px] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-[58px]">
-              <span className="text-pink text-glow">Y888</span> Game APK
+              <span className="text-pink text-glow">Y888</span> Game APK{" "}
               <br />
               Download for Android
             </h1>
@@ -237,6 +237,7 @@ export default function HomePage() {
           name: siteConfig.name,
           url: siteConfig.url,
           logo: absoluteUrl("/brand/y888-logo-240.webp"),
+          contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: siteConfig.contact.email, areaServed: "PK" },
         }}
       />
     </>

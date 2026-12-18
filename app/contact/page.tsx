@@ -32,7 +32,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader title="Contact Us" subtitle="We'd love to hear from you" crumbs={[{ label: "Contact", href: "/contact" }]} />
+      <PageHeader title="Contact Y888 Game Support" subtitle="We'd love to hear from you" pageType="ContactPage" crumbs={[{ label: "Contact", href: "/contact" }]} />
 
       <section className="mx-auto mt-10 grid max-w-5xl gap-5 px-4 sm:px-6 md:grid-cols-[1fr_1.3fr]">
         <div className="space-y-4">

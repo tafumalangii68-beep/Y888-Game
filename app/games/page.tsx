@@ -12,7 +12,7 @@ import { absoluteUrl, siteConfig } from "@/lib/site";
 import { RelatedPages } from "@/components/RelatedPages";
 
 export const metadata = pageMetadata({
-  title: "Y888 Games – Aviator, Slots, Cards, Fishing & Mini Games",
+  title: "Y888 Games: Aviator, Slots, Cards & Fishing",
   description:
     "Browse the Y888 Game collection: Aviator, Slots, Cards, Fishing, Arcade and Mini Games. Filter by category and learn how each game works before you play.",
   path: "/games",
@@ -21,7 +21,7 @@ export const metadata = pageMetadata({
 export default function GamesPage() {
   return (
     <>
-      <PageHeader title="Y888 Games" subtitle="Explore our amazing collection of games" crumbs={[{ label: "Games", href: "/games" }]} />
+      <PageHeader pageType="CollectionPage" title="Y888 Game Collection" subtitle="Explore our amazing collection of games" crumbs={[{ label: "Games", href: "/games" }]} />
 
       <section className="mx-auto mt-10 max-w-3xl px-4 text-center sm:px-6">
         <h2 className="sr-only">Introduction to Y888 games</h2>
