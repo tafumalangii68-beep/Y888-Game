@@ -160,7 +160,7 @@ export function QuickInstallSection() {
             <span className="absolute -top-3.5 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-pink text-white text-sm font-extrabold shadow-[0_0_10px_#f000e8]">
               {i + 1}
             </span>
-            <Image src={s.img} alt="" width={420} height={420} sizes="160px" className="h-auto w-32" />
+            <Image src={s.img} alt="" width={420} height={420} sizes="160px" className="art art-sm h-auto w-32" />
             <h3 className="mt-3 text-lg leading-snug font-bold">{s.title}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
           </li>

@@ -64,6 +64,24 @@
   filter: drop-shadow(0 0 0.6px #4a0046) drop-shadow(0 0 0.6px #4a0046) drop-shadow(0 1px 2px rgb(74 0 70 / 0.35));
 }
 
+/* Artwork has a deep-purple glow background. On the light theme it sits on a
+   rounded dark "stage" so its faded edges blend in instead of looking like a box. */
+:root[data-theme="light"] .art {
+  border-radius: 1.75rem;
+  background: radial-gradient(circle at 50% 42%, #3b0c47 0%, #1d0724 62%, #13051a 100%);
+  box-shadow: 0 22px 48px -22px rgb(150 0 140 / 0.55), 0 0 0 1px rgb(208 0 200 / 0.22);
+}
+:root[data-theme="light"] .art-sm {
+  border-radius: 1.1rem;
+}
+:root[data-theme="light"] .art-flat {
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-theme="light"] .art-box {
+  background: radial-gradient(circle at 50% 42%, #3b0c47 0%, #1d0724 62%, #13051a 100%);
+}
+
 /* Theme toggle shows the icon of the theme you would switch to */
 .theme-icon-sun { display: none; }
 :root:not([data-theme="light"]) .theme-icon-sun { display: block; }

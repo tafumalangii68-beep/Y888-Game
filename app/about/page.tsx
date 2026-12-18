@@ -56,7 +56,7 @@ export default function AboutPage() {
             height={700}
             preload
             sizes="(min-width:1024px) 560px, 90vw"
-            className="mx-auto h-auto w-full max-w-[560px]"
+            className="art mx-auto h-auto w-full max-w-[560px]"
           />
         </div>
       </section>

@@ -49,7 +49,7 @@ export default function HowToInstallPage() {
                 width={420}
                 height={420}
                 sizes="(min-width:640px) 220px, 42vw"
-                className="h-auto w-full max-w-[200px]"
+                className="art art-sm h-auto w-full max-w-[200px]"
               />
               <h3 className="mt-2 text-[17px] leading-snug font-bold text-fg">{s.title}</h3>
               <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{s.detail}</p>

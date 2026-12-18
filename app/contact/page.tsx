@@ -69,7 +69,7 @@ export default function ContactPage() {
 
       <section className="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
         <div className="card relative flex flex-col items-center gap-4 overflow-hidden p-6 sm:flex-row sm:justify-around">
-          <Image src="/images/support-headset-neon.webp" alt="Glowing Y888 support headset" width={640} height={516} sizes="240px" className="h-auto w-52 sm:w-60" />
+          <Image src="/images/support-headset-neon.webp" alt="Glowing Y888 support headset" width={640} height={516} sizes="240px" className="art h-auto w-52 sm:w-60" />
           <div className="text-center sm:text-left">
             <h2 className="text-2xl font-extrabold sm:text-3xl">
               Our team is here

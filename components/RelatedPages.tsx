@@ -16,7 +16,7 @@ export function RelatedPages({ current, title = "Explore More on Y888" }: { curr
         {items.map((p) => (
           <li key={p.href}>
             <Link href={p.href} className="card card-hover group flex h-full flex-col overflow-hidden">
-              <span className="relative block aspect-[16/10] overflow-hidden bg-bg-2">
+              <span className="relative block aspect-[16/10] overflow-hidden bg-bg-2 art-box">
                 <Image
                   src={p.image}
                   alt={p.imageAlt}

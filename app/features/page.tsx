@@ -88,7 +88,7 @@ export default function FeaturesPage() {
             width={1600}
             height={533}
             sizes="(min-width:896px) 850px, 92vw"
-            className="relative -mx-6 h-auto w-[calc(100%+3rem)] max-w-none"
+            className="art art-flat relative -mx-6 h-auto w-[calc(100%+3rem)] max-w-none"
           />
           <h2 className="relative -mt-2 text-3xl font-extrabold sm:text-4xl">
             Play Smart, Play <span className="text-pink text-glow">Y888</span>

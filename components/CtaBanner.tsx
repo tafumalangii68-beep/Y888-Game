@@ -21,7 +21,7 @@ export function CtaBanner({ title, text, image, imageAlt, imageW, imageH, action
           {text && <p className="mt-2 max-w-xl text-muted">{text}</p>}
           {action && <div className="mt-5">{action}</div>}
         </div>
-        <Image src={image} alt={imageAlt} width={imageW} height={imageH} sizes="(min-width:640px) 260px, 60vw" className="h-auto w-56 shrink-0 sm:w-64" />
+        <Image src={image} alt={imageAlt} width={imageW} height={imageH} sizes="(min-width:640px) 260px, 60vw" className="art h-auto w-56 shrink-0 sm:w-64" />
       </div>
     </div>
   );

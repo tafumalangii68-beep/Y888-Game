@@ -70,7 +70,7 @@ export default function DownloadPage() {
             height={900}
             preload
             sizes="(min-width:768px) 460px, 86vw"
-            className="mx-auto h-auto w-full max-w-[460px]"
+            className="art mx-auto h-auto w-full max-w-[460px]"
           />
           <div className="card divide-y divide-line/15 p-2">
             <h2 className="px-4 pt-3 pb-3 text-lg font-bold">APK Details</h2>
@@ -184,7 +184,7 @@ export default function DownloadPage() {
             width={600}
             height={437}
             sizes="220px"
-            className="relative mx-auto -mt-2 h-auto w-44 sm:w-52"
+            className="art relative mx-auto -mt-2 h-auto w-44 sm:w-52"
           />
           <h2 className="relative mt-1 text-3xl font-extrabold">
             Ready to Play <span className="text-pink text-glow">Y888</span>?

@@ -111,7 +111,7 @@ export default function HomePage() {
               preload
               fetchPriority="high"
               sizes="(min-width:1024px) 600px, (min-width:640px) 520px, 92vw"
-              className="h-auto w-full"
+              className="art h-auto w-full"
             />
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function HomePage() {
             width={800}
             height={700}
             sizes="(min-width:1024px) 440px, 90vw"
-            className="mx-auto h-auto w-full max-w-[440px]"
+            className="art mx-auto h-auto w-full max-w-[440px]"
           />
         </div>
       </section>

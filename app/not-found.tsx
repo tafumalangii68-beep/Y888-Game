@@ -10,7 +10,7 @@ export default function NotFound() {
         width={800}
         height={600}
         sizes="(min-width:640px) 420px, 86vw"
-        className="mx-auto h-auto w-full max-w-[420px]"
+        className="art mx-auto h-auto w-full max-w-[420px]"
       />
       <p className="mt-2 text-6xl font-black text-pink text-glow">404</p>
       <h1 className="mt-3 text-3xl font-extrabold">Page not found</h1>
