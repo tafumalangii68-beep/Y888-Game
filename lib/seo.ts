@@ -21,7 +21,7 @@ export function pageMetadata({ title, description, path, image = "/images/og-y88
       description,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
-      images: [{ url: image, width: 1200, height: 630, alt: "Y888 Game APK download for Android" }],
+      images: [{ url: image, width: 1200, height: 630, alt: "Y888 Game Download Apk New Earning App in Pakistan" }],
     },
     twitter: {
       card: "summary_large_image",

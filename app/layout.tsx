@@ -15,7 +15,7 @@ const font = Roboto_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Y888 Game APK Download for Android | Y888 Game",
+    default: "Y888 Game Download Apk New Earning App in Pakistan",
     template: "%s | Y888 Game",
   },
   description: siteConfig.description,

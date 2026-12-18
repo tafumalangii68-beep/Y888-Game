@@ -25,12 +25,12 @@ import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata = {
   ...pageMetadata({
-    title: "Y888 Game APK Download for Android",
+    title: "Y888 Game Download Apk New Earning App in Pakistan",
     description:
       "Y888 Game for Android: explore Slots, Cards, Fishing, Aviator and Mini Games, plus a safe Y888 APK download and installation guide for players in Pakistan.",
     path: "/",
   }),
-  title: { absolute: "Y888 Game APK Download for Android | Slots, Cards & Fishing" },
+  title: { absolute: "Y888 Game Download Apk New Earning App in Pakistan" },
 };
 
 const highlights = [
@@ -67,10 +67,10 @@ export default function HomePage() {
               <Gamepad2 className="size-4 text-pink" aria-hidden />
               Y888 Gaming Platform
             </p>
-            <h1 className="mt-5 text-[38px] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-[58px]">
-              <span className="text-pink text-glow">Y888</span> Game APK{" "}
-              <br />
-              Download for Android
+            <h1 className="mt-5 text-[34px] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-[52px]">
+              <span className="text-pink text-glow">Y888</span> Game Download Apk{" "}
+              <br className="hidden sm:block" />
+              New Earning App in Pakistan
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-muted lg:mx-0">
               Enjoy a wide range of exciting games including Slots, Cards, Fishing and Mini Games with smooth performance on your Android device.
