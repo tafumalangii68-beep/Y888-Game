@@ -36,14 +36,14 @@ export default function AboutPage() {
             <h1 className="mt-5 text-[38px] leading-tight font-extrabold tracking-tight sm:text-5xl">
               About <span className="text-pink text-glow">Y888</span> Game
             </h1>
-            <p className="mt-2 text-xl font-semibold text-white/90">Your Ultimate Gaming Platform</p>
+            <p className="mt-2 text-xl font-semibold text-fg/90">Your Ultimate Gaming Platform</p>
             <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted lg:mx-0">
               Y888 is a mobile gaming platform that brings popular entertainment to your Android device. With a wide variety of games and a
               smooth interface, Y888 is designed for players who love fun and excitement — and who want to stay in control while they play.
             </p>
             <ul className="mx-auto mt-6 inline-flex flex-col gap-3 text-left lg:mx-0">
               {["Amazing Gaming Experience", "User-Friendly Interface", "Regular Updates"].map((t) => (
-                <li key={t} className="flex items-center gap-2.5 font-medium text-white">
+                <li key={t} className="flex items-center gap-2.5 font-medium text-fg">
                   <CheckCircle2 className="size-5 text-pink" aria-hidden /> {t}
                 </li>
               ))}

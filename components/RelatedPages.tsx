@@ -16,7 +16,7 @@ export function RelatedPages({ current, title = "Explore More on Y888" }: { curr
         {items.map((p) => (
           <li key={p.href}>
             <Link href={p.href} className="card card-hover group flex h-full flex-col overflow-hidden">
-              <span className="relative block aspect-[16/10] overflow-hidden bg-black/40">
+              <span className="relative block aspect-[16/10] overflow-hidden bg-bg-2">
                 <Image
                   src={p.image}
                   alt={p.imageAlt}
@@ -26,7 +26,7 @@ export function RelatedPages({ current, title = "Explore More on Y888" }: { curr
                 />
               </span>
               <span className="flex flex-1 flex-col p-4">
-                <span className="font-bold text-white sm:text-lg">{p.title}</span>
+                <span className="font-bold text-fg sm:text-lg">{p.title}</span>
                 <span className="mt-1 hidden flex-1 text-sm leading-relaxed text-muted sm:block">{p.description}</span>
                 <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-pink">
                   Read more <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />

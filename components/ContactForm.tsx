@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 
 const field =
-  "w-full rounded-lg border border-line/30 bg-bg/60 px-4 py-3 text-[15px] text-white placeholder:text-muted/60 focus:border-pink focus:outline-none";
+  "w-full rounded-lg border border-line/30 bg-bg/60 px-4 py-3 text-[15px] text-fg placeholder:text-muted/60 focus:border-pink focus:outline-none";
 
 /**
  * Lightweight contact form. With a configured support email it opens the

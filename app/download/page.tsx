@@ -78,7 +78,7 @@ export default function DownloadPage() {
               {details.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-4 px-4 py-3">
                   <Icon className="size-6 shrink-0 text-pink" aria-hidden />
-                  <dt className="w-24 shrink-0 font-semibold text-white">{label}</dt>
+                  <dt className="w-24 shrink-0 font-semibold text-fg">{label}</dt>
                   <dd className={value === pending ? "text-sm text-muted/70 italic" : "text-muted"}>{value}</dd>
                 </div>
               ))}
@@ -98,7 +98,7 @@ export default function DownloadPage() {
         <ol className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-5">
           {steps.map(({ icon: Icon, label }, i) => (
             <li key={label} className="card relative flex flex-col items-center px-3 pt-7 pb-4 text-center">
-              <span className="absolute -top-3.5 grid size-7 place-items-center rounded-full bg-pink text-sm font-extrabold shadow-[0_0_10px_#f000e8]">
+              <span className="absolute -top-3.5 grid size-7 place-items-center rounded-full bg-pink text-white text-sm font-extrabold shadow-[0_0_10px_#f000e8]">
                 {i + 1}
               </span>
               <Icon className="size-8 text-pink" aria-hidden />
@@ -106,7 +106,7 @@ export default function DownloadPage() {
             </li>
           ))}
         </ol>
-        <p className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/5 px-4 py-2.5 text-center text-sm text-white">
+        <p className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/5 px-4 py-2.5 text-center text-sm text-fg">
           <AlertTriangle className="size-5 shrink-0 text-yellow-400" aria-hidden />
           Note: Only download from trusted sources.
         </p>

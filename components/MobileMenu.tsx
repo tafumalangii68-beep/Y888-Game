@@ -31,7 +31,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="grid size-11 place-items-center rounded-lg border border-line/50 text-white"
+        className="grid size-11 place-items-center rounded-lg border border-line/50 text-fg"
       >
         {open ? <X className="size-6" /> : <Menu className="size-6" />}
       </button>
@@ -39,7 +39,7 @@ export function MobileMenu() {
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line/40 bg-bg/98 px-4 pb-8">
           <nav aria-label="Mobile">
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-fg/5">
               {mainNav.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
@@ -49,11 +49,11 @@ export function MobileMenu() {
                       onClick={close}
                       aria-current={active ? "page" : undefined}
                       className={`flex min-h-[52px] items-center justify-between text-lg font-semibold ${
-                        active ? "text-pink" : "text-white"
+                        active ? "text-pink" : "text-fg"
                       }`}
                     >
                       {item.label}
-                      {active && <span className="size-2 rounded-full bg-pink shadow-[0_0_8px_#f000e8]" />}
+                      {active && <span className="size-2 rounded-full bg-pink text-white shadow-[0_0_8px_#f000e8]" />}
                     </Link>
                   </li>
                 );

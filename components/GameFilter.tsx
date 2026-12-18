@@ -24,7 +24,7 @@ export function GameFilter({ categories, children }: { categories: string[]; chi
             aria-pressed={active === c}
             onClick={() => setActive(c)}
             className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors ${
-              active === c ? "border-pink bg-pink text-white shadow-[0_0_14px_rgb(240_0_232/.55)]" : "border-line/40 bg-card text-muted hover:text-white"
+              active === c ? "border-pink bg-pink text-white shadow-[0_0_14px_rgb(240_0_232/.55)]" : "border-line/40 bg-card text-muted hover:text-fg"
             }`}
           >
             {c}

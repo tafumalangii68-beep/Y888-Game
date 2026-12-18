@@ -63,7 +63,7 @@ export default function HomePage() {
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pt-8 pb-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-12 lg:pb-14">
           <div className="text-center lg:text-left">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line/70 bg-pink/10 px-3.5 py-1.5 text-[13px] font-semibold text-white">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line/70 bg-pink/10 px-3.5 py-1.5 text-[13px] font-semibold text-fg">
               <Gamepad2 className="size-4 text-pink" aria-hidden />
               Y888 Gaming Platform
             </p>
@@ -86,13 +86,13 @@ export default function HomePage() {
               </ButtonLink>
             </div>
 
-            <ul className="mx-auto mt-9 grid max-w-md grid-cols-3 divide-x divide-white/10 lg:mx-0">
+            <ul className="mx-auto mt-9 grid max-w-md grid-cols-3 divide-x divide-fg/10 lg:mx-0">
               {highlights.map(({ icon: Icon, label }) => (
                 <li key={label.join(" ")} className="flex flex-col items-center gap-2 px-2 sm:flex-row sm:gap-3 sm:px-4 sm:first:pl-0">
                   <span className="icon-tile size-11 shrink-0 rounded-full">
                     <Icon className="size-5" aria-hidden />
                   </span>
-                  <span className="text-[14px] leading-tight font-semibold text-white">
+                  <span className="text-[14px] leading-tight font-semibold text-fg">
                     {label[0]}
                     <br />
                     {label[1]}

@@ -17,7 +17,7 @@ export function FeatureCard({ icon: Icon, title, description, layout = "vertical
           <Icon className="size-7" strokeWidth={1.8} aria-hidden />
         </span>
         <div>
-          <h3 className="text-lg font-bold text-white">{title}</h3>
+          <h3 className="text-lg font-bold text-fg">{title}</h3>
           {description && <p className="mt-1 text-[15px] leading-relaxed text-muted">{description}</p>}
         </div>
       </div>
@@ -33,7 +33,7 @@ export function FeatureCard({ icon: Icon, title, description, layout = "vertical
       <span className="icon-tile size-16">
         <Icon className="size-8" strokeWidth={1.8} aria-hidden />
       </span>
-      <h3 className="mt-4 text-[17px] leading-snug font-bold text-white">{title}</h3>
+      <h3 className="mt-4 text-[17px] leading-snug font-bold text-fg">{title}</h3>
       {description && <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{description}</p>}
     </div>
   );

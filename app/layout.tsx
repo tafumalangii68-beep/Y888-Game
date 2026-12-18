@@ -32,11 +32,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#fdf6fd")}}catch(e){}})()`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-PK" className={font.variable}>
+    <html lang="en-PK" className={font.variable} suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before first paint (dark is the default). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-pink focus:px-4 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-pink focus:text-white focus:px-4 focus:py-2">
           Skip to content
         </a>
         <Header />

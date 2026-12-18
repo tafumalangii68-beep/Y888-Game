@@ -27,7 +27,7 @@ export function FaqAccordion({ items, withSchema = true }: { items: Faq[]; withS
     <div className="space-y-3">
       {items.map((f, i) => (
         <details key={f.q} className="faq card group overflow-hidden" open={i === 0}>
-          <summary className="flex min-h-[52px] items-center justify-between gap-4 px-5 py-3.5 text-[16px] font-semibold text-white hover:text-pink">
+          <summary className="flex min-h-[52px] items-center justify-between gap-4 px-5 py-3.5 text-[16px] font-semibold text-fg hover:text-pink">
             <h3>{f.q}</h3>
             <Plus className="faq-icon size-5 shrink-0 text-pink transition-transform duration-200" aria-hidden />
           </summary>

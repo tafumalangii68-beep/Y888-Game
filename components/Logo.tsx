@@ -13,6 +13,7 @@ export function Logo({ className = "", height = 44 }: { className?: string; heig
         width={Math.round(height * RATIO)}
         height={height}
         loading="eager"
+        className="logo-img"
         style={{ height, width: "auto" }}
       />
     </Link>

@@ -26,7 +26,7 @@ export function ScreenshotGallery({ items, gridClass = "sm:grid-cols-3", sizes =
             </div>
           </div>
           <figcaption className="mt-3 px-1">
-            <span className="block font-bold text-white">{s.title}</span>
+            <span className="block font-bold text-fg">{s.title}</span>
             <span className="mt-1 block text-[14px] leading-relaxed text-muted">{s.caption}</span>
           </figcaption>
         </figure>

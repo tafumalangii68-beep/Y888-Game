@@ -157,7 +157,7 @@ export function QuickInstallSection() {
       <ol className="mt-10 grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {quickSteps.map((s, i) => (
           <li key={s.title} className="card relative flex flex-col items-center px-5 pt-6 pb-6 text-center">
-            <span className="absolute -top-3.5 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-pink text-sm font-extrabold shadow-[0_0_10px_#f000e8]">
+            <span className="absolute -top-3.5 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-pink text-white text-sm font-extrabold shadow-[0_0_10px_#f000e8]">
               {i + 1}
             </span>
             <Image src={s.img} alt="" width={420} height={420} sizes="160px" className="h-auto w-32" />

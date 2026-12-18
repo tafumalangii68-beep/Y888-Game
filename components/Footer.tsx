@@ -19,7 +19,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-base font-bold text-white">Quick Links</h2>
+          <h2 className="text-base font-bold text-fg">Quick Links</h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[15px] text-muted">
             {mainNav.map((l) => (
               <li key={l.href}>
@@ -32,7 +32,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Legal">
-          <h2 className="text-base font-bold text-white">Legal</h2>
+          <h2 className="text-base font-bold text-fg">Legal</h2>
           <ul className="mt-4 space-y-2.5 text-[15px] text-muted">
             {legalNav.map((l) => (
               <li key={l.href}>
@@ -45,7 +45,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-base font-bold text-white">Contact</h2>
+          <h2 className="text-base font-bold text-fg">Contact</h2>
           <ul className="mt-4 space-y-3 text-[15px] text-muted">
             {siteConfig.contact.email && (
               <li className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export function Footer() {
           )}
         </div>
       </div>
-      <div className="border-t border-white/5">
+      <div className="border-t border-fg/5">
         <p className="mx-auto max-w-7xl px-4 py-5 text-center text-[13px] leading-relaxed text-muted/70 sm:px-6">
           © {year} {siteConfig.name}. Informational website only. Games may involve financial risk — participate only where it is legal for you and only if you are 18 or older.
         </p>

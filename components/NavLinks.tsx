@@ -16,12 +16,12 @@ export function NavLinks() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={`relative block px-2.5 py-5 text-[14px] font-medium transition-colors xl:px-3 ${
-                active ? "text-pink" : "text-white/85 hover:text-white"
+                active ? "text-pink" : "text-fg/85 hover:text-fg"
               }`}
             >
               {item.label}
               {active && (
-                <span className="absolute inset-x-2.5 bottom-3 h-[2px] rounded-full bg-pink shadow-[0_0_8px_#f000e8]" />
+                <span className="absolute inset-x-2.5 bottom-3 h-[2px] rounded-full bg-pink text-white shadow-[0_0_8px_#f000e8]" />
               )}
             </Link>
           </li>

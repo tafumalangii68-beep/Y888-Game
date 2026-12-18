@@ -21,10 +21,10 @@ export function Breadcrumbs({ items, align = "center" }: { items: Crumb[]; align
                   </span>
                 ) : (
                   <>
-                    <Link href={c.href} className="hover:text-white">
+                    <Link href={c.href} className="hover:text-fg">
                       {c.label}
                     </Link>
-                    <ChevronRight className="size-3.5 text-white/40" aria-hidden />
+                    <ChevronRight className="size-3.5 text-fg/40" aria-hidden />
                   </>
                 )}
               </li>

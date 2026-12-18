@@ -42,7 +42,7 @@ export default function ContactPage() {
                 <Icon className="size-7" aria-hidden />
               </span>
               <div>
-                <h2 className="font-bold text-white">{label}</h2>
+                <h2 className="font-bold text-fg">{label}</h2>
                 <p className="text-[15px] break-all text-muted">{value}</p>
               </div>
             </div>
@@ -50,7 +50,7 @@ export default function ContactPage() {
           <div className="card flex items-center gap-3 py-2 pr-5 pl-2">
             <Image src="/images/location-pin.webp" alt="Neon pink map location pin" width={480} height={360} sizes="112px" className="h-auto w-24 shrink-0 sm:w-28" />
             <div>
-              <h2 className="font-bold text-white">Our Location</h2>
+              <h2 className="font-bold text-fg">Our Location</h2>
               <p className="text-[15px] text-muted">{location}</p>
             </div>
           </div>

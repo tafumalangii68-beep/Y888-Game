@@ -34,7 +34,7 @@ export function LegalLayout({ title, subtitle, path, crumb, updated, children }:
               >
                 <Icon className="mt-0.5 size-8 shrink-0 text-pink" strokeWidth={1.6} aria-hidden />
                 <span>
-                  <span className="block font-bold text-white">{t}</span>
+                  <span className="block font-bold text-fg">{t}</span>
                   <span className="block text-sm text-muted">{text}</span>
                 </span>
               </Link>

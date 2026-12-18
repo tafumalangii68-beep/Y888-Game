@@ -2,6 +2,7 @@ import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
 import { AccountButtons } from "./AccountButtons";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   return (
@@ -11,9 +12,13 @@ export function Header() {
         <nav aria-label="Main" className="hidden lg:block">
           <NavLinks />
         </nav>
-        <AccountButtons className="hidden lg:flex" />
+        <div className="hidden items-center gap-3 lg:flex">
+          <AccountButtons />
+          <ThemeToggle className="!size-9" />
+        </div>
         <div className="flex items-center gap-2 lg:hidden">
           <AccountButtons className="hidden sm:flex" />
+          <ThemeToggle />
           <MobileMenu />
         </div>
       </div>
