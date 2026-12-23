@@ -27,9 +27,9 @@ export default function GamesPage() {
         <h2 className="sr-only">Introduction to Y888 games</h2>
         <p className="leading-relaxed text-muted">
           The Y888 Game app groups its titles into simple categories so you can jump straight to the style you enjoy. From fast Aviator rounds
-          to classic slot reels, card tables and colourful fishing games, here is an overview of what you will find. The exact catalogue inside
+          to classic slot reels, card tables and colourful fishing games, here is an overview of every Y888 game online. If you are looking for a Y888 online game in Pakistan, these are the categories you will find. The exact catalogue inside
           the app can change over time. New to the app? <Link href="/download" className="text-pink underline underline-offset-2">Download the Y888 APK</Link> first, then follow our{" "}
-          <Link href="/how-to-install" className="text-pink underline underline-offset-2">installation guide</Link>, and see the <Link href="/features" className="text-pink underline underline-offset-2">app features</Link> that make it easy to use.
+          <Link href="/how-to-install" className="text-pink underline underline-offset-2">installation guide</Link>, and see the <Link href="/features" className="text-pink underline underline-offset-2">app features</Link> that make it easy to use. Already installed? <Link href="/login" className="text-pink underline underline-offset-2">Log in or register</Link> to start playing.
         </p>
       </section>
 

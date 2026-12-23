@@ -85,20 +85,20 @@ export const pages: Record<string, PageInfo> = {
   },
 };
 
-const legal = ["/responsible-gaming", "/faqs", "/contact", "/about"];
+const legal = ["/login", "/faqs", "/about", "/contact"];
 
 /** Which pages to recommend from each page. */
 export const relatedMap: Record<string, string[]> = {
-  "/": ["/download", "/how-to-install", "/games", "/features"],
-  "/about": ["/games", "/features", "/download", "/faqs"],
-  "/games": ["/download", "/how-to-install", "/features", "/responsible-gaming"],
+  "/": ["/download", "/login", "/games", "/features"],
+  "/about": ["/games", "/features", "/download", "/login"],
+  "/games": ["/download", "/login", "/features", "/how-to-install"],
   "/features": ["/games", "/download", "/about", "/faqs"],
-  "/download": ["/how-to-install", "/faqs", "/games", "/responsible-gaming"],
+  "/download": ["/how-to-install", "/login", "/faqs", "/games"],
   "/how-to-install": ["/download", "/login", "/faqs", "/games"],
   "/login": ["/download", "/how-to-install", "/faqs", "/responsible-gaming"],
   "/faqs": ["/how-to-install", "/download", "/login", "/contact"],
-  "/contact": ["/faqs", "/how-to-install", "/about", "/responsible-gaming"],
-  "/responsible-gaming": ["/faqs", "/contact", "/about", "/download"],
+  "/contact": ["/faqs", "/login", "/about", "/features"],
+  "/responsible-gaming": ["/faqs", "/login", "/contact", "/features"],
   "/privacy-policy": legal,
   "/terms-and-conditions": legal,
   "/disclaimer": legal,

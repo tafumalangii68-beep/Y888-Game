@@ -65,7 +65,7 @@ export default function HowToInstallPage() {
           </span>
           <div className="flex-1">
             <p className="text-xl font-bold">That&apos;s it! Enjoy Y888 Game on your Android device.</p>
-            <p className="mt-1 text-muted">Remember: Y888 is for players aged 18+. Play for fun and within your limits. Stuck? Read the <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> or <Link href="/contact" className="text-pink underline underline-offset-2">contact us</Link>.</p>
+            <p className="mt-1 text-muted">Remember: Y888 is for players aged 18+. Play for fun and within your limits. Next step: <Link href="/login" className="text-pink underline underline-offset-2">log in or register</Link> and explore the <Link href="/games" className="text-pink underline underline-offset-2">Y888 games</Link>. Stuck? Read the <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> or <Link href="/contact" className="text-pink underline underline-offset-2">contact us</Link>.</p>
           </div>
           <ButtonLink href="/download">
             Go to Download <ArrowRight className="size-4" aria-hidden />

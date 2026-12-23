@@ -34,11 +34,13 @@ const detail = [
   {
     icon: Smartphone,
     title: "Mobile Optimized",
+    href: "/how-to-install",
     description: "Screens are designed for portrait phones first. Lightweight graphics help the app stay responsive on mid-range Android devices and mobile data.",
   },
   {
     icon: LayoutGrid,
     title: "Multiple Game Categories",
+    href: "/games",
     description: "Slots, Cards, Fishing, Aviator-style crash games, Arcade and Mini Games are grouped into clear categories so you can switch styles quickly.",
   },
   {
@@ -49,11 +51,13 @@ const detail = [
   {
     icon: UserCog,
     title: "Account Features",
+    href: "/login",
     description: "Register and log in inside the app, manage your profile and review your activity. Protect your account with a strong, unique password.",
   },
   {
     icon: BellRing,
     title: "Regular Updates",
+    href: "/download",
     description: "The operator releases updates with fixes and new content. Only update through the verified link on our Download page.",
   },
 ];

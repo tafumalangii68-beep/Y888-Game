@@ -1,4 +1,8 @@
+import { siteConfig } from "./site";
+
 export type Faq = { q: string; a: string };
+
+const { apk } = siteConfig;
 
 export const faqs: Faq[] = [
   {
@@ -36,5 +40,17 @@ export const faqs: Faq[] = [
   {
     q: "Where can I get support?",
     a: "Use the [Contact page](/contact) to reach us. For account-specific issues (login, balances, transactions), contact the official support channel inside the app, because we cannot access your account.",
+  },
+  {
+    q: "What is the latest version of the Y888 APK?",
+    a: `The latest Y888 APK is version ${apk.version}, about ${apk.size}, updated ${apk.updated}. You can get the Y888 app download from our [Download page](/download).`,
+  },
+  {
+    q: "How do I register on Y888 Game?",
+    a: "Open the app and tap Register. Enter a +92 phone number or email, choose a password and confirm you are 18 or older. Our [Y888 login and register guide](/login) shows each step.",
+  },
+  {
+    q: "Are y8888, y88 and \"y 888\" the same as Y888 Game?",
+    a: "In most cases, yes. People often type y8888 game, y88 apk or y 888 game when they mean Y888. Always check you are downloading the genuine Y888 app from our [Download page](/download).",
   },
 ];

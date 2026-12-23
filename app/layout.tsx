@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { brandAlternateNames, brandKeywords } from "@/lib/keywords";
 import { siteConfig } from "@/lib/site";
 
 const font = Roboto_Condensed({
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: ["Y888 Game", "Y888 Game APK", "Y888 Game Download", "Y888 APK Download", "Y888 Game for Android", "Y888 App Pakistan"],
+  keywords: brandKeywords,
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },
   verification: { google: "GRsIg1UmK48GHHYDwevJqGhzp6EthGDJ2mmdjN1MqSM" },
@@ -53,9 +54,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: siteConfig.name,
-            alternateName: "Y888",
+            alternateName: brandAlternateNames,
             url: siteConfig.url,
-            inLanguage: "en",
+            inLanguage: "en-PK",
           }}
         />
       </body>

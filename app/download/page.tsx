@@ -26,9 +26,9 @@ import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Y888 APK Download – Y888 Game for Android",
+  title: "Y888 APK Download – Latest Version for Android",
   description:
-    "Y888 APK download for Android: app details, real screenshots, step-by-step installation and security tips to get the Y888 Game app safely.",
+    "Y888 APK download for Android: Y888 app download, latest version V 5.1, real screenshots, install steps and safety tips for Y888 Game Pakistan.",
   path: "/download",
 });
 
@@ -140,6 +140,10 @@ export default function DownloadPage() {
             outside the Play Store, you need to allow installation from the source you downloaded it from. The Download APK button on this
             page takes you to the official Y888 app link.
           </p>
+          <p className="mt-3 leading-relaxed text-muted">
+            Whether you searched for Y888 APK, Y888 app download or the Y888 latest version, this is the same file: V {apk.version}, about{" "}
+            {apk.size}, updated {apk.updated}. Spellings like y8888 apk or y88 apk usually point to this app too.
+          </p>
         </article>
         <article className="card p-6 sm:p-8">
           <h2 className="text-2xl font-extrabold">Android Compatibility</h2>
@@ -155,7 +159,9 @@ export default function DownloadPage() {
           <h2 className="text-2xl font-extrabold">Installation Guide</h2>
           <p className="mt-3 leading-relaxed text-muted">
             After downloading, open the file from your notifications or Downloads folder, allow the install permission when Android asks, and tap
-            Install. Need pictures? Follow our illustrated step-by-step guide.
+            Install. Need pictures? Follow our illustrated step-by-step guide. Once it&apos;s installed, our{" "}
+            <Link href="/login" className="text-pink underline underline-offset-2">Y888 login and register guide</Link> shows how to sign in, and you can browse the{" "}
+            <Link href="/games" className="text-pink underline underline-offset-2">Y888 games</Link> and <Link href="/features" className="text-pink underline underline-offset-2">app features</Link> before you start.
           </p>
           <ButtonLink href="/how-to-install" variant="outline" className="mt-5">
             How to Install <ArrowRight className="size-4" aria-hidden />

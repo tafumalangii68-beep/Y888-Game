@@ -13,9 +13,9 @@ import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Y888 Game Login – Sign In to Your Account",
+  title: "Y888 Login & Register – Account Guide",
   description:
-    "Y888 Game login guide: sign in with your +92 phone number or email, use password or code login, reset a forgotten password and keep your account safe.",
+    "Y888 login and Y888 register guide: sign in with a +92 phone number or email, use code login, complete Y888 Game registration and reset a password.",
   path: "/login",
 });
 
@@ -107,7 +107,7 @@ export default function LoginPage() {
           </h2>
           <p className="mt-3 leading-relaxed text-muted">
             Tap the button below to open the official Y888 login. Sign in with your +92 phone number or email and your password. New
-            players can create an account with Register.
+            players can create an account with Y888 Register: Y888 Game registration takes about a minute.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
             <ButtonLink href={siteConfig.loginUrl} className="px-7">
@@ -221,6 +221,10 @@ export default function LoginPage() {
         <div className="mt-8">
           <FaqAccordion items={loginFaqs} />
         </div>
+        <p className="mt-6 text-center text-muted">
+          Logged in? Browse the <Link href="/games" className="text-pink underline underline-offset-2">Y888 games</Link>, see the <Link href="/features" className="text-pink underline underline-offset-2">app features</Link> or check the{" "}
+          <Link href="/download" className="text-pink underline underline-offset-2">latest Y888 APK version</Link>.
+        </p>
         <p className="mt-6 text-center">
           <ButtonLink href={siteConfig.loginUrl} className="px-8">
             Go to Y888 Login <ArrowRight className="size-4" aria-hidden />

@@ -342,3 +342,75 @@ export function FinalThoughtsSection() {
     </section>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Popular Y888 searches (natural copy + internal links)               */
+/* ------------------------------------------------------------------ */
+
+const popularSearches = [
+  { label: "Y888 APK Download", href: "/download" },
+  { label: "Y888 App Download", href: "/download" },
+  { label: "Y888 Latest Version", href: "/download" },
+  { label: "Y888 Login", href: "/login" },
+  { label: "Y888 Register", href: "/login" },
+  { label: "Y888 Game Registration", href: "/login" },
+  { label: "Y888 Game Online", href: "/games" },
+  { label: "Y888 Online Game Pakistan", href: "/games" },
+  { label: "How to Install Y888 APK", href: "/how-to-install" },
+  { label: "Y888 Game FAQs", href: "/faqs" },
+];
+
+export function SearchTermsSection() {
+  return (
+    <section aria-labelledby="search-heading" className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <div className="card p-6 sm:p-10">
+        <h2 id="search-heading" className="text-center text-[26px] leading-tight font-extrabold tracking-tight sm:text-[32px]">
+          <span className="text-pink text-glow">Y888</span> Game Pakistan: APK, App, Login &amp; Register
+        </h2>
+        <p className="mt-5 leading-relaxed text-muted">
+          Most people find us by searching for <strong className="text-fg">Y888 Game</strong>, <strong className="text-fg">Y888 APK</strong> or{" "}
+          <strong className="text-fg">Y888 App</strong>. All three mean the same thing: the Y888 Android app. On this site you&apos;ll find the{" "}
+          <Link href="/download" className="text-pink underline underline-offset-2">
+            Y888 Game download
+          </Link>{" "}
+          with the latest version details, a picture-by-picture{" "}
+          <Link href="/how-to-install" className="text-pink underline underline-offset-2">
+            install guide
+          </Link>{" "}
+          and an overview of every{" "}
+          <Link href="/games" className="text-pink underline underline-offset-2">
+            Y888 game online
+          </Link>
+          , from Aviator and slots to fishing and card games.
+        </p>
+        <p className="mt-3 leading-relaxed text-muted">
+          Already have the app? Our{" "}
+          <Link href="/login" className="text-pink underline underline-offset-2">
+            Y888 login
+          </Link>{" "}
+          guide covers signing in with a +92 phone number or email, code login and what to do if you forget your password. New players can
+          use the same page for <strong className="text-fg">Y888 register</strong> and Y888 Game registration steps. Everything here is kept up
+          to date for Y888 Game 2026.
+        </p>
+        <p className="mt-3 leading-relaxed text-muted">
+          Typed it a little differently? Searches like <em>y8888 game</em>, <em>y88 apk</em>, <em>y 888 game</em> or <em>y 8888 app</em>{" "}
+          usually refer to the same Y888 app, so you&apos;re in the right place.
+        </p>
+
+        <h3 className="mt-7 text-center text-sm font-bold tracking-wide text-fg uppercase">Popular Y888 searches</h3>
+        <ul className="mt-3 flex flex-wrap justify-center gap-2">
+          {popularSearches.map((s) => (
+            <li key={s.label}>
+              <Link
+                href={s.href}
+                className="inline-block rounded-full border border-line/40 bg-pink/5 px-3.5 py-1.5 text-[13px] font-semibold text-fg transition-colors hover:border-pink hover:text-pink"
+              >
+                {s.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

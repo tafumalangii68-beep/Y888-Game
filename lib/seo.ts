@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { brandKeywords, pageKeywords } from "./keywords";
 import { absoluteUrl, siteConfig } from "./site";
 
 type PageSeo = {
@@ -6,13 +7,16 @@ type PageSeo = {
   description: string;
   path: string;
   image?: string;
+  /** Extra keywords on top of the brand + page defaults from lib/keywords.ts. */
+  keywords?: string[];
 };
 
-export function pageMetadata({ title, description, path, image = "/images/og-y888.jpg" }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, image = "/images/og-y888.jpg", keywords = [] }: PageSeo): Metadata {
   const url = absoluteUrl(path);
   return {
     title,
     description,
+    keywords: [...new Set([...(pageKeywords[path] ?? []), ...keywords, ...brandKeywords])],
     alternates: { canonical: url },
     openGraph: {
       type: "website",

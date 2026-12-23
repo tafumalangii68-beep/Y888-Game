@@ -19,10 +19,10 @@ export const metadata = pageMetadata({
 });
 
 const why = [
-  { icon: Gem, title: "Premium Quality", description: "Polished visuals and clean menus across every game category." },
-  { icon: ShieldCheck, title: "Secure & Safe", description: "Clear guidance on safe downloads and account protection." },
-  { icon: Rocket, title: "Fast Performance", description: "Lightweight screens built to load quickly on mobile data." },
-  { icon: LifeBuoy, title: "Helpful Support", description: "Contact options and step-by-step help when you need it." },
+  { icon: Gem, title: "Premium Quality", href: "/features", description: "Polished visuals and clean menus across every game category." },
+  { icon: ShieldCheck, title: "Secure & Safe", href: "/download", description: "Clear guidance on safe downloads and account protection." },
+  { icon: Rocket, title: "Fast Performance", href: "/games", description: "Lightweight screens built to load quickly on mobile data." },
+  { icon: LifeBuoy, title: "Helpful Support", href: "/login", description: "Contact options and step-by-step help when you need it." },
 ];
 
 export default function AboutPage() {

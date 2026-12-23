@@ -78,7 +78,8 @@ export default function ContactPage() {
             </h2>
             <p className="mt-2 max-w-sm text-muted">
               We answer questions about this website, the download and installation. For account or payment issues, contact the app&apos;s official
-              support. Many answers are already in our <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> and <Link href="/how-to-install" className="text-pink underline underline-offset-2">installation guide</Link>.
+              support. Many answers are already in our <Link href="/faqs" className="text-pink underline underline-offset-2">FAQs</Link> and <Link href="/how-to-install" className="text-pink underline underline-offset-2">installation guide</Link>. Trouble signing in?{" "}
+              <Link href="/login" className="text-pink underline underline-offset-2">Read the Y888 login guide</Link>.
             </p>
           </div>
         </div>

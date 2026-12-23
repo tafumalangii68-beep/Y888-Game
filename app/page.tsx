@@ -15,10 +15,12 @@ import {
   GameCategoriesSection,
   QuickInstallSection,
   SafetyLoginSection,
+  SearchTermsSection,
   TipsSection,
   WhyY888Section,
 } from "@/components/home/HomeContent";
 import { faqs } from "@/lib/faqs";
+import { brandAlternateNames } from "@/lib/keywords";
 import { homeGames } from "@/lib/games";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -40,14 +42,15 @@ const highlights = [
 ];
 
 const features = [
-  { icon: Layers, title: "Multiple Games", description: "Slots, Cards, Fishing, Aviator and more in one app." },
+  { icon: Layers, title: "Multiple Games", href: "/games", description: "Slots, Cards, Fishing, Aviator and more in one app." },
   {
     icon: Gift,
     title: "Welcome Bonus",
+    href: "/login",
     description: siteConfig.welcomeBonus ?? "Offers change often — check the app for current, verified promotions and their terms.",
   },
-  { icon: MousePointerClick, title: "Easy to Use", description: "A simple, user-friendly layout built for one-handed play." },
-  { icon: ShieldCheck, title: "Safe & Secure", description: "Install only from verified links, keep Play Protect on and use a strong password." },
+  { icon: MousePointerClick, title: "Easy to Use", href: "/features", description: "A simple, user-friendly layout built for one-handed play." },
+  { icon: ShieldCheck, title: "Safe & Secure", href: "/how-to-install", description: "Install only from verified links, keep Play Protect on and use a strong password." },
 ];
 
 export default function HomePage() {
@@ -209,6 +212,7 @@ export default function HomePage() {
         </p>
       </section>
 
+      <SearchTermsSection />
       <FinalThoughtsSection />
 
       <RelatedPages current="/" />
@@ -236,6 +240,7 @@ export default function HomePage() {
           "@type": "Organization",
           name: siteConfig.name,
           url: siteConfig.url,
+          alternateName: brandAlternateNames,
           logo: absoluteUrl("/brand/y888-logo-240.webp"),
           contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: siteConfig.contact.email, areaServed: "PK" },
         }}
